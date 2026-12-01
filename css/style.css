@@ -243,7 +243,10 @@ body.home-page::before {
 
 /* 兔子的按鈕名稱較長,加寬讓名稱維持單行,對話框才不會太高 */
 .char.rabbit .bubble { width: min(300px, 78vw); }
-.char.rabbit .btn { font-size: 16px; padding: 6px 8px; }
+.char.rabbit .btn { font-size: 16px; padding: 4px 8px; }
+/* 三個按鈕:對話框往下移、間距收窄,打開時才不會擋住標語 */
+.char.rabbit .bubble { bottom: calc(100% - 56px); padding-top: 10px; padding-bottom: 10px; }
+.char.rabbit .btns { gap: 6px; }
 
 /* ---------- 貓站在櫃檯後面 ---------- */
 :root { --cat-w: clamp(130px, 28vw, 240px); }
@@ -312,3 +315,13 @@ body.home-page::before {
 .fig .pillt { font-size: 14px; fill: #3b2420; text-anchor: middle; }
 .fig .dim { opacity: .4; stroke-dasharray: 5 4; }
 .fig .tl { font-size: 14px; fill: var(--ink); }
+
+/* ---------- 台語教學:分頁列 ---------- */
+.subnav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 720px; margin: 0 auto 24px; }
+.subnav a {
+  text-decoration: none; color: var(--ink); padding: 2px 16px;
+  border: 2px solid var(--line); border-radius: 14px; background: var(--card);
+}
+.subnav a:hover, .subnav a[aria-current="page"] { border-color: var(--ink); background: var(--paper-2); }
+/* 方音符號靠小圓圈區分,字要放大才看得清楚 */
+.article .fangim td:nth-child(2) { font-size: 26px; line-height: 1.3; }
