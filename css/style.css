@@ -325,3 +325,9 @@ body.home-page::before {
 .subnav a:hover, .subnav a[aria-current="page"] { border-color: var(--ink); background: var(--paper-2); }
 /* 方音符號靠小圓圈區分,字要放大才看得清楚 */
 .article .fangim td:nth-child(2) { font-size: 26px; line-height: 1.3; }
+/* 台語教學:播放按鈕 */
+.say {
+  font-size: 14px; line-height: 1; padding: 4px 6px; margin-left: 4px; cursor: pointer;
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 10px; vertical-align: middle;
+}
+.say:hover, .say:focus-visible { background: var(--accent); border-color: var(--ink); }
