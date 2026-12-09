@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var JA = window.JA = window.JA || {};
-  var PROFILES = 'ja.profiles', LAST = 'ja.last', TOTAL = 17, PASS_RATE = 8, EXAM_SIZE = 10;
+  var PROFILES = 'ja.profiles', LAST = 'ja.last', TOTAL = 23, PASS_RATE = 8, EXAM_SIZE = 10;
   JA.TOTAL = TOTAL; JA.EXAM_SIZE = EXAM_SIZE; JA.PASS_MIN = PASS_RATE;
 
   /* ---------- 儲存(localStorage,不可用時退回記憶體) ---------- */

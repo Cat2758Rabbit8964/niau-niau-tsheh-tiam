@@ -1,4 +1,4 @@
-// 日本語を学ぼう — 17 堂課的資料(第 1–3 堂已有內容,其餘標題先就位、內容後續批次補上)
+// 日本語を学ぼう — 23 堂課的資料(第 1–3 堂在此,第 4–23 堂內容在 ja-lessons*.js)
 (function () {
   'use strict';
   var JA = window.JA;
@@ -235,10 +235,16 @@
     { n: 14, title: '進階動詞', jp: '動詞(応用)', group: 2 },
     { n: 15, title: '進階形容詞', jp: '形容詞(応用)', group: 2 },
     { n: 16, title: '進階句型文法', jp: '文法(応用)', group: 2 },
-    { n: 17, title: '進階動詞變化', jp: '可能・命令・意向・受身・使役', group: 2 }
+    { n: 17, title: '進階動詞變化', jp: '可能・命令・意向・受身・使役', group: 2 },
+    { n: 18, title: '普通形與連體修飾', jp: '普通形・名詞修飾', group: 3 },
+    { n: 19, title: '條件與假定', jp: 'ば・たら・と・なら', group: 3 },
+    { n: 20, title: '常用句型補充', jp: '文型(N4〜N3)', group: 3 },
+    { n: 21, title: '敬語入門', jp: '敬語', group: 3 },
+    { n: 22, title: '副詞、接續詞與擬聲擬態語', jp: '副詞・接続詞・オノマトペ', group: 3 },
+    { n: 23, title: '漢字入門', jp: '音読み・訓読み', group: 3 }
   ];
   JA.LESSONS = L;
-  JA.GROUPS = ['發音篇', '基礎篇', '進階篇'];
+  JA.GROUPS = ['發音篇', '基礎篇', '進階篇', 'N3 補強篇'];
   JA.lessonByN = function (n) { return L[n - 1]; };
   JA.hasContent = function (l) { return !!(l && l.content); };
 })();

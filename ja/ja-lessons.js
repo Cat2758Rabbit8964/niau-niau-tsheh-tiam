@@ -25,8 +25,9 @@
         return '<tr>' + r.map(function (c, i) { return (i === 0 ? '<th scope="row" class="ja-jp">' : '<td class="ja-jp">') + c + (i === 0 ? '</th>' : '</td>'); }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
   }
-  function addDict(pos, name, tip, rows) {
+  function addDict(pos, name, tip, rows, lv) {
     if (!JA.DICT) return;
+    if (lv) rows = rows.map(function (r) { if (r[4] != null) return r; var c = r.slice(); c[4] = lv; return c; });
     var gs = JA.DICT[pos].groups, g = gs.filter(function (x) { return x.name === name; })[0];
     if (!g) { g = { name: name, items: [] }; if (tip) g.tip = tip; gs.push(g); }
     rows.forEach(function (r) {

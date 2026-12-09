@@ -20,10 +20,13 @@
   <script src="ja-dict.js"></script>
   <script src="ja-lessons.js"></script>
   <script src="ja-lessons2.js"></script>
+  <script src="ja-lessons3.js"></script>
+  <script src="ja-dict2.js"></script>
   <script>
   (function () {
     document.getElementById('hdr').innerHTML = JA.pageHeader('dict');
-    var D = JA.DICT, keys = ['noun', 'verb', 'adj'], main = document.getElementById('main');
+    function D_has(k) { return !!JA.DICT[k]; }
+    var D = JA.DICT, keys = ['noun', 'verb', 'adj', 'other'].filter(function (k) { return D_has(k); }), main = document.getElementById('main');
     var total = 0; keys.forEach(function (k) { D[k].groups.forEach(function (g) { total += g.items.length; }); });
     var h = '<h1>詞彙字典</h1><p class="byline ja-jp">辞書 ・ 日本語を学ぼう</p>' +
       '<p class="dict-progress">目前收錄 ' + total + ' 個詞,目標涵蓋 N3 以下約 ' + JA.DICT_TARGET.toLocaleString() + ' 個詞,逐批擴充中。每個類型內由淺到深排列。</p>' +
@@ -33,10 +36,11 @@
     keys.forEach(function (k, i) {
       h += '<div role="tabpanel" id="p-' + k + '" aria-labelledby="t-' + k + '"' + (i ? ' hidden' : '') + '>';
       D[k].groups.forEach(function (g) {
+        g.items = g.items.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return ((a[0][4] || 1) - (b[0][4] || 1)) || (a[1] - b[1]); }).map(function (p) { return p[0]; });
         h += '<section class="dict-group"><h3>' + g.name + '</h3>' + (g.tip ? '<p class="tip">' + g.tip + '</p>' : '') +
           '<div class="table-wrap"><table class="vocab"><thead><tr><th>漢字</th><th>讀音(高低音)</th><th>中文</th></tr></thead><tbody>' +
           g.items.map(function (w) {
-            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + ' ' + JA.sayBtn(w[1]) + '</td><td>' + w[3] + '</td></tr>';
+            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + (w[2] == null ? '' : ' ' + JA.sayBtn(w[1])) + '</td><td>' + w[3] + '</td></tr>';
           }).join('') + '</tbody></table></div></section>';
       });
       h += '</div>';
