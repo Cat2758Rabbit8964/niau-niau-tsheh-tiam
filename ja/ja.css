@@ -25,7 +25,14 @@
   background: var(--card); color: var(--ink); border: 2.5px solid var(--ink);
   font-size: 22px; line-height: 1; text-decoration: none; box-shadow: var(--shadow);
 }
+.qmark { cursor: pointer; font-family: inherit; padding: 0; }
 .qmark:hover, .qmark:focus-visible { background: var(--accent); }
+.qmark-inline {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: 6px;
+  border-radius: 50%; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink);
+  font-size: 13px; line-height: 1; text-decoration: none; vertical-align: middle;
+}
+.qmark-inline:hover, .qmark-inline:focus-visible { background: var(--accent); }
 .calendar {
   position: absolute; right: 3%; top: 16%; width: min(22%, 130px);
   background: #f6ecd2; color: #4a3b32; border: 2px solid #5b4638; border-radius: 4px 4px 8px 8px;

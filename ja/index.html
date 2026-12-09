@@ -17,7 +17,7 @@
 
     <!-- 歡迎畫面:尚未輸入學習 id -->
     <section id="welcome" class="ja-hidden" aria-labelledby="wt">
-      <h1 id="wt" class="welcome-title ja-jp">ようこそ、嘉義第一公學校へ</h1>
+      <h1 id="wt" class="welcome-title ja-jp">ようこそ、嘉義第一公學校へ<a class="qmark-inline" href="https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&amp;id=251392" target="_blank" rel="noopener noreferrer" aria-label="查看嘉義第一公學校的歷史照片(國家文化記憶庫,另開新分頁)" title="嘉義第一公學校(國家文化記憶庫)">?</a></h1>
       <p class="welcome-sub">日本語を学ぼう ・ 一起來學日語</p>
 
       <div class="scene-wrap">
@@ -32,18 +32,34 @@
           <rect width="640" height="360" fill="url(#sky)"/>
           <path d="M0 250 Q120 200 240 240 T480 225 T640 245 V360 H0Z" fill="#a9c58f" opacity=".75"/>
           <rect y="285" width="640" height="75" fill="#d8c79c"/>
-          <g filter="url(#wob)" stroke="#4a3b32" stroke-width="2.5" stroke-linejoin="round">
-            <!-- 校舍 -->
-            <rect x="170" y="165" width="380" height="120" fill="#ead9b4"/>
-            <polygon points="150,168 360,98 570,168" fill="#6d5a4d"/>
-            <rect x="300" y="200" width="120" height="85" fill="#dcc9a0"/>
-            <polygon points="290,202 360,160 430,202" fill="#7d6857"/>
-            <rect x="338" y="226" width="44" height="59" fill="#5b4638"/>
+          <g stroke="#4a3b32" stroke-width="2.5" stroke-linejoin="round">
+            <!-- 校舍:兩層木造,中央鐘樓玄關 -->
+            <rect x="120" y="170" width="400" height="115" fill="#ead9b4"/>
+            <rect x="120" y="170" width="400" height="8" fill="#d2bd90"/>
+            <line x1="120" y1="228" x2="520" y2="228"/>
+            <polygon points="108,172 132,140 508,140 532,172" fill="#6d5a4d"/>
             <g fill="#bfe0ea">
-              <rect x="190" y="195" width="30" height="40"/><rect x="232" y="195" width="30" height="40"/>
-              <rect x="458" y="195" width="30" height="40"/><rect x="500" y="195" width="30" height="40"/>
-              <rect x="190" y="245" width="30" height="30" opacity="0"/>
+              <rect x="136" y="184" width="24" height="32"/><rect x="172" y="184" width="24" height="32"/><rect x="208" y="184" width="24" height="32"/><rect x="244" y="184" width="24" height="32"/>
+              <rect x="372" y="184" width="24" height="32"/><rect x="408" y="184" width="24" height="32"/><rect x="444" y="184" width="24" height="32"/><rect x="480" y="184" width="24" height="32"/>
+              <rect x="136" y="238" width="24" height="32"/><rect x="172" y="238" width="24" height="32"/><rect x="208" y="238" width="24" height="32"/><rect x="244" y="238" width="24" height="32"/>
+              <rect x="372" y="238" width="24" height="32"/><rect x="408" y="238" width="24" height="32"/><rect x="444" y="238" width="24" height="32"/><rect x="480" y="238" width="24" height="32"/>
             </g>
+            <!-- 中央玄關與鐘樓 -->
+            <rect x="285" y="150" width="70" height="135" fill="#dcc9a0"/>
+            <rect x="298" y="78" width="44" height="72" fill="#ead9b4"/>
+            <polygon points="290,80 320,50 350,80" fill="#6d5a4d"/>
+            <circle cx="320" cy="108" r="14" fill="#fffaf0"/>
+            <path d="M320 108 V98 M320 108 L328 112" fill="none" stroke-width="2"/>
+            <polygon points="275,152 320,128 365,152" fill="#7d6857"/>
+            <rect x="300" y="226" width="40" height="59" fill="#5b4638"/>
+            <line x1="320" y1="226" x2="320" y2="285"/>
+            <rect x="290" y="170" width="60" height="38" fill="#bfe0ea"/>
+            <line x1="320" y1="170" x2="320" y2="208"/>
+            <!-- 旗桿 -->
+            <line x1="580" y1="290" x2="580" y2="185" stroke-width="3"/>
+            <rect x="581" y="187" width="34" height="22" fill="#fffaf0" stroke-width="1.8"/>
+            <circle cx="598" cy="198" r="6" fill="#d9534f" stroke="none"/>
+          </g>
           </g>
           <!-- 櫻花樹 -->
           <g filter="url(#wob)">
@@ -77,7 +93,7 @@
           <p class="md"><span id="cal-m"></span><small>月</small> <span id="cal-d"></span><small>日</small></p>
         </div>
 
-        <a class="qmark" href="https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&amp;id=251392" target="_blank" rel="noopener noreferrer" aria-label="查看嘉義第一公學校的歷史照片(國家文化記憶庫,另開新分頁)" title="嘉義第一公學校(國家文化記憶庫)">?</a>
+        <button type="button" class="qmark" id="lang-help" aria-label="關於當時使用的語言" title="當時大家說什麼話?">?</button>
       </div>
 
       <form class="login-card" id="login" novalidate>
@@ -113,7 +129,6 @@
         <textarea id="backup-code" readonly aria-label="進度備份碼"></textarea>
       </div>
       <div id="groups"></div>
-      <p class="ja-footnote">需要查更多詞彙?前往 <a href="dictionary.html">詞彙字典</a>。</p>
     </section>
   </div>
 
@@ -191,5 +206,25 @@
     show();
   })();
   </script>
+<script>
+(function () {
+  var btn = document.getElementById('lang-help');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var bg = document.createElement('div');
+    bg.className = 'modal-bg';
+    bg.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="lh-t">' +
+      '<p id="lh-t">在日治時期,台灣家庭平常說的是台語、客語、原住民族語等本土語言;孩子上了公學校,才開始學日語,課堂上也用日語教學。</p>' +
+      '<p>當時的台灣並沒有人說華語(也就是現在所說的中文),華語是戰後才在台灣普及的。所以這裡用中文來解說,只是方便現在的你,並不是當年的情景。</p>' +
+      '<div class="row"><button type="button" class="btn-ja primary" data-a="ok">我知道了</button></div></div>';
+    document.body.appendChild(bg);
+    var ok = bg.querySelector('[data-a=ok]'); ok.focus();
+    function close() { document.removeEventListener('keydown', key); bg.remove(); btn.focus(); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    bg.addEventListener('click', function (e) { if (e.target === bg || e.target === ok) close(); });
+  });
+})();
+</script>
 </body>
 </html>

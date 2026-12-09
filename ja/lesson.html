@@ -31,7 +31,7 @@
     function render() {
       var st = JA.status(n), has = JA.hasContent(L);
       var h = '<div class="lesson-bar"><a href="index.html">← 回闖關地圖</a><span>' + ({ passed: '合格', self: '自行解鎖', open: '可進行' }[st] || '') + '</span></div>' +
-        '<h1>第 ' + n + ' 堂 ' + L.title + '</h1><p class="byline ja-jp">' + L.jp + ' ・ 兔子帶路 ・ 日本語を学ぼう</p>';
+        '<h1>第 ' + n + ' 堂 ' + L.title + '</h1><p class="byline ja-jp">' + L.jp + ' ・ 日本語を学ぼう</p>';
       if (!has) {
         h += '<p>這堂課的內容還在準備中,之後會陸續上線,請稍候。</p><div class="btn-row"><a class="btn-lg back" href="index.html">回闖關地圖</a><a class="btn-lg back" href="dictionary.html">前往字典</a></div>';
         main.innerHTML = h; return;
