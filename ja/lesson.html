@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本語を学ぼう — 貓貓冊店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Iansui&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="ja.css">
+</head>
+<body>
+  <div class="wrap">
+    <div id="hdr"></div>
+    <article class="article" id="main"></article>
+  </div>
+  <script src="ja-core.js"></script>
+  <script src="ja-data.js"></script>
+  <script src="ja-lessons.js"></script>
+  <script src="ja-lessons2.js"></script>
+  <script>
+  (function () {
+    document.getElementById('hdr').innerHTML = JA.pageHeader('map');
+    var p = JA.requireLogin(); if (!p) return;
+    var n = parseInt(new URLSearchParams(location.search).get('n'), 10), L = JA.lessonByN(n), main = document.getElementById('main');
+    if (!L) { location.replace('index.html'); return; }
+    document.title = '第 ' + n + ' 堂 ' + L.title + ' — 貓貓冊店';
+
+    function render() {
+      var st = JA.status(n), has = JA.hasContent(L);
+      var h = '<div class="lesson-bar"><a href="index.html">← 回闖關地圖</a><span>' + ({ passed: '合格', self: '自行解鎖', open: '可進行' }[st] || '') + '</span></div>' +
+        '<h1>第 ' + n + ' 堂 ' + L.title + '</h1><p class="byline ja-jp">' + L.jp + ' ・ 兔子帶路 ・ 日本語を学ぼう</p>';
+      if (!has) {
+        h += '<p>這堂課的內容還在準備中,之後會陸續上線,請稍候。</p><div class="btn-row"><a class="btn-lg back" href="index.html">回闖關地圖</a><a class="btn-lg back" href="dictionary.html">前往字典</a></div>';
+        main.innerHTML = h; return;
+      }
+      h += '<p class="goal">學習目標:' + L.goal + '</p>' + L.content() +
+        '<div class="btn-row"><a class="btn-lg go" href="exam.html?n=' + n + '">前往考試</a><a class="btn-lg back" href="dictionary.html">前往字典</a></div>' +
+        '<p class="ja-footnote">日語詞彙的高低音依東京式標準標示,實際用法可能因人、地區而異。</p>';
+      main.innerHTML = h;
+      JA.enhance(main);
+      var pr = document.getElementById('practice');
+      if (pr && L.practice) JA.practice(pr, L.practice);
+    }
+
+    if (JA.isOpen(n, p)) render();
+    else JA.confirmLock(n, render, function () { location.href = 'index.html'; });
+  })();
+  </script>
+</body>
+</html>

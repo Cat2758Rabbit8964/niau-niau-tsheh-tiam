@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本語を学ぼう — 貓貓冊店</title>
+  <meta name="description" content="用闖關的方式學日語:從五十音到 N3 程度的文法與詞彙,每堂課通過考試才開啟下一堂。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Iansui&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="ja.css">
+</head>
+<body>
+  <div class="wrap">
+    <div id="hdr"></div>
+
+    <!-- 歡迎畫面:尚未輸入學習 id -->
+    <section id="welcome" class="ja-hidden" aria-labelledby="wt">
+      <h1 id="wt" class="welcome-title ja-jp">ようこそ、嘉義第一公學校へ</h1>
+      <p class="welcome-sub">日本語を学ぼう ・ 一起來學日語</p>
+
+      <div class="scene-wrap">
+        <svg class="scene" viewBox="0 0 640 360" role="img" aria-label="一棟日治時期風格的木造公學校校舍,旁邊有一棵盛開的櫻花樹">
+          <defs>
+            <filter id="wob" x="-3%" y="-3%" width="106%" height="106%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/>
+            </filter>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcdde8"/><stop offset="1" stop-color="#f4ead0"/></linearGradient>
+          </defs>
+          <rect width="640" height="360" fill="url(#sky)"/>
+          <path d="M0 250 Q120 200 240 240 T480 225 T640 245 V360 H0Z" fill="#a9c58f" opacity=".75"/>
+          <rect y="285" width="640" height="75" fill="#d8c79c"/>
+          <g filter="url(#wob)" stroke="#4a3b32" stroke-width="2.5" stroke-linejoin="round">
+            <!-- 校舍 -->
+            <rect x="170" y="165" width="380" height="120" fill="#ead9b4"/>
+            <polygon points="150,168 360,98 570,168" fill="#6d5a4d"/>
+            <rect x="300" y="200" width="120" height="85" fill="#dcc9a0"/>
+            <polygon points="290,202 360,160 430,202" fill="#7d6857"/>
+            <rect x="338" y="226" width="44" height="59" fill="#5b4638"/>
+            <g fill="#bfe0ea">
+              <rect x="190" y="195" width="30" height="40"/><rect x="232" y="195" width="30" height="40"/>
+              <rect x="458" y="195" width="30" height="40"/><rect x="500" y="195" width="30" height="40"/>
+              <rect x="190" y="245" width="30" height="30" opacity="0"/>
+            </g>
+          </g>
+          <!-- 櫻花樹 -->
+          <g filter="url(#wob)">
+            <path d="M92 300 C94 250 88 215 100 180" stroke="#5b4638" stroke-width="12" fill="none" stroke-linecap="round"/>
+            <path d="M98 215 C70 200 55 190 40 170 M100 200 C125 190 140 175 150 160" stroke="#5b4638" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <g fill="#f4b6c2">
+              <circle cx="60" cy="150" r="34"/><circle cx="105" cy="128" r="42"/><circle cx="150" cy="150" r="30"/><circle cx="85" cy="175" r="30"/><circle cx="125" cy="180" r="26"/>
+            </g>
+            <g fill="#fbd5dc"><circle cx="95" cy="118" r="20"/><circle cx="55" cy="142" r="14"/><circle cx="145" cy="142" r="12"/></g>
+            <g fill="#e58f9c"><circle cx="75" cy="160" r="4"/><circle cx="115" cy="150" r="4"/><circle cx="140" cy="168" r="3.5"/><circle cx="100" cy="190" r="4"/><circle cx="62" cy="128" r="3.5"/></g>
+            <g fill="#f4b6c2"><circle cx="60" cy="305" r="3"/><circle cx="120" cy="312" r="3"/><circle cx="150" cy="298" r="3"/><circle cx="35" cy="320" r="3"/></g>
+          </g>
+        </svg>
+
+        <!-- 老月曆:櫻花景色,1940 年、日期取自今日 -->
+        <div class="calendar" role="img" id="cal" aria-label="">
+          <svg viewBox="0 0 100 70" aria-hidden="true">
+            <defs><filter id="oil"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter></defs>
+            <rect width="100" height="70" fill="#cfe3e8"/>
+            <rect y="44" width="100" height="26" fill="#b9cf9b"/>
+            <g filter="url(#oil)">
+              <path d="M70 70 C72 52 66 40 74 26" stroke="#5b4638" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M72 42 C58 38 50 30 42 22" stroke="#5b4638" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <g fill="#f4b6c2"><circle cx="74" cy="20" r="14"/><circle cx="52" cy="22" r="11"/><circle cx="88" cy="32" r="10"/><circle cx="62" cy="34" r="9"/><circle cx="38" cy="30" r="8"/></g>
+              <g fill="#fbd5dc"><circle cx="70" cy="14" r="7"/><circle cx="50" cy="18" r="5"/></g>
+              <g fill="#e58f9c"><circle cx="78" cy="26" r="1.6"/><circle cx="60" cy="26" r="1.6"/><circle cx="46" cy="26" r="1.4"/></g>
+              <g fill="#f8d3db"><circle cx="30" cy="56" r="1.4"/><circle cx="48" cy="60" r="1.4"/><circle cx="20" cy="64" r="1.4"/></g>
+            </g>
+          </svg>
+          <p class="era">昭和十五年 ・ 1940年</p>
+          <p class="md"><span id="cal-m"></span><small>月</small> <span id="cal-d"></span><small>日</small></p>
+        </div>
+
+        <a class="qmark" href="https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&amp;id=251392" target="_blank" rel="noopener noreferrer" aria-label="查看嘉義第一公學校的歷史照片(國家文化記憶庫,另開新分頁)" title="嘉義第一公學校(國家文化記憶庫)">?</a>
+      </div>
+
+      <form class="login-card" id="login" novalidate>
+        <label for="jid">お名前</label>
+        <input id="jid" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="latin" aria-describedby="jid-hint jid-err">
+        <p class="hint" id="jid-hint">自取一個學習 id(英文字母或數字,1–20 字,不分大小寫),下次輸入同一個 id,就能接著上次的進度。進度只存在這個瀏覽器裡,沒有密碼,也不會跨裝置同步。</p>
+        <p class="err" id="jid-err" role="alert"></p>
+        <button type="submit" class="btn-ja primary">はじめる(開始)</button>
+        <details>
+          <summary>用備份碼還原進度</summary>
+          <textarea id="restore-code" aria-label="進度備份碼" placeholder="貼上以 JA1. 開頭的備份碼"></textarea>
+          <button type="button" class="btn-ja small" id="restore-btn">還原</button>
+          <p class="err" id="restore-err" role="alert"></p>
+        </details>
+      </form>
+    </section>
+
+    <!-- 闖關地圖 -->
+    <section id="map" class="ja-hidden" aria-labelledby="mt">
+      <div class="map-head">
+        <h1 id="mt" class="ja-jp">日本語を学ぼう</h1>
+        <div class="map-tools">
+          <span id="who"></span>
+          <button type="button" class="btn-ja small" id="switch">換人</button>
+          <button type="button" class="btn-ja small" id="backup">備份進度</button>
+          <button type="button" class="btn-ja small" id="reset">重置進度</button>
+        </div>
+      </div>
+      <p class="map-note">每堂課要通過考試(10 題答對 8 題)才會開啟下一堂。點鎖頭可以自行解鎖,但不會蓋「合格」印章。</p>
+      <p class="map-note" id="storage-warn" hidden>⚠️ 這個瀏覽器目前無法儲存資料(可能是無痕模式),關閉頁面後進度會消失。</p>
+      <div id="backup-box" class="backup-box" hidden>
+        <p>把下面這串備份碼複製存起來;換瀏覽器或換裝置時,在首頁「用備份碼還原進度」貼上即可。</p>
+        <textarea id="backup-code" readonly aria-label="進度備份碼"></textarea>
+      </div>
+      <div id="groups"></div>
+      <p class="ja-footnote">需要查更多詞彙?前往 <a href="dictionary.html">詞彙字典</a>。</p>
+    </section>
+  </div>
+
+  <script src="ja-core.js"></script>
+  <script src="ja-data.js"></script>
+  <script src="ja-lessons.js"></script>
+  <script src="ja-lessons2.js"></script>
+  <script>
+  (function () {
+    document.getElementById('hdr').innerHTML = JA.pageHeader('map');
+    var welcome = document.getElementById('welcome'), map = document.getElementById('map');
+
+    // 月曆:1940 年,月日取今天
+    var now = new Date(), m = now.getMonth() + 1, d = now.getDate();
+    document.getElementById('cal-m').textContent = m;
+    document.getElementById('cal-d').textContent = d;
+    document.getElementById('cal').setAttribute('aria-label', '老月曆:昭和十五年(1940年)' + m + '月' + d + '日');
+
+    function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var LABEL = { passed: '合格', self: '自行解鎖', open: '可進行', locked: '鎖定' };
+
+    function show() {
+      var p = JA.current();
+      welcome.classList.toggle('ja-hidden', !!p);
+      map.classList.toggle('ja-hidden', !p);
+      document.getElementById('storage-warn').hidden = JA.storageOk;
+      if (!p) { document.getElementById('jid').focus(); return; }
+      document.getElementById('who').textContent = 'こんにちは、' + p.display + ' さん';
+      var html = '';
+      JA.GROUPS.forEach(function (g, gi) {
+        html += '<h2 class="group-title">' + g + '</h2><div class="lesson-grid">';
+        JA.LESSONS.filter(function (l) { return l.group === gi; }).forEach(function (l) {
+          var st = JA.status(l.n, p), soon = JA.hasContent(l) ? '' : '<span class="soon">內容準備中</span>';
+          var inner = '<span class="no">第 ' + l.n + ' 堂</span><span class="ttl">' + esc(l.title) + '</span><span class="jp ja-jp">' + esc(l.jp) + '</span>' +
+            '<span class="st">' + LABEL[st] + '</span>' + soon +
+            (st === 'locked' ? '<span class="lockico" aria-hidden="true">🔒</span>' : '') +
+            (st === 'passed' ? '<span class="stamp" aria-hidden="true">合格</span>' : '');
+          if (st === 'locked') {
+            html += '<button type="button" class="lcard locked" data-n="' + l.n + '" aria-label="第 ' + l.n + ' 堂 ' + esc(l.title) + ',已鎖定">' + inner + '</button>';
+          } else {
+            html += '<a class="lcard ' + st + '" href="lesson.html?n=' + l.n + '">' + inner + '</a>';
+          }
+        });
+        html += '</div>';
+      });
+      document.getElementById('groups').innerHTML = html;
+    }
+
+    document.getElementById('groups').addEventListener('click', function (e) {
+      var b = e.target.closest('.lcard.locked'); if (!b) return;
+      JA.confirmLock(+b.getAttribute('data-n'), show, null);
+    });
+
+    document.getElementById('login').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = document.getElementById('jid').value.trim(), err = document.getElementById('jid-err');
+      if (!JA.validId(v)) { err.textContent = '學習 id 只能使用英文字母與數字,長度 1–20 字。'; return; }
+      err.textContent = ''; JA.login(v); show();
+    });
+    document.getElementById('restore-btn').addEventListener('click', function () {
+      var r = JA.restore(document.getElementById('restore-code').value), err = document.getElementById('restore-err');
+      if (!r.ok) { err.textContent = '備份碼無法讀取,請確認複製完整。'; return; }
+      err.textContent = ''; show();
+    });
+    document.getElementById('switch').addEventListener('click', function () { JA.logout(); document.getElementById('jid').value = ''; show(); });
+    document.getElementById('backup').addEventListener('click', function () {
+      var box = document.getElementById('backup-box'); box.hidden = !box.hidden;
+      document.getElementById('backup-code').value = JA.backup();
+      if (!box.hidden) document.getElementById('backup-code').select();
+    });
+    document.getElementById('reset').addEventListener('click', function () {
+      if (confirm('確定要重置這個學習 id 的所有進度嗎?此動作無法復原。')) { JA.reset(); show(); }
+    });
+    show();
+  })();
+  </script>
+</body>
+</html>

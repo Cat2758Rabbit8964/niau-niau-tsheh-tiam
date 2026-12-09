@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本語を学ぼう 考試 — 貓貓冊店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Iansui&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="ja.css">
+</head>
+<body>
+  <div class="wrap">
+    <div id="hdr"></div>
+    <article class="article" id="main"></article>
+  </div>
+  <script src="ja-core.js"></script>
+  <script src="ja-data.js"></script>
+  <script src="ja-lessons.js"></script>
+  <script src="ja-lessons2.js"></script>
+  <script>
+  (function () {
+    document.getElementById('hdr').innerHTML = JA.pageHeader('map');
+    var p = JA.requireLogin(); if (!p) return;
+    var n = parseInt(new URLSearchParams(location.search).get('n'), 10), L = JA.lessonByN(n), main = document.getElementById('main');
+    if (!L || !L.questions) { location.replace('index.html'); return; }
+    document.title = '第 ' + n + ' 堂考試 — 貓貓冊店';
+    var qs;
+
+    function start() {
+      qs = L.questions().map(JA.prepare);
+      var h = '<div class="lesson-bar"><a href="lesson.html?n=' + n + '">← 回課程</a><span>' + JA.EXAM_SIZE + ' 題,答對 ' + JA.PASS_MIN + ' 題及格</span></div>' +
+        '<h1>第 ' + n + ' 堂考試</h1><p class="byline ja-jp">' + L.title + '</p><form id="exam">';
+      qs.forEach(function (q, i) {
+        h += '<fieldset class="q" style="margin:0 0 14px"><legend class="sr" style="position:absolute;left:-9999px">第 ' + (i + 1) + ' 題</legend>' +
+          '<p class="stem' + (q.big ? ' big' : '') + '">' + (i + 1) + '. ' + q.stem + '</p><div class="opts">' +
+          q.opts.map(function (o, j) { return '<label><input type="radio" name="q' + i + '" value="' + j + '">' + o + '</label>'; }).join('') +
+          '</div><p class="why" hidden></p></fieldset>';
+      });
+      h += '<p class="err" id="warn" role="alert" style="color:var(--accent-deep)"></p><div class="btn-row"><button type="submit" class="btn-lg go">交卷</button></div></form>';
+      main.innerHTML = h; JA.enhance(main);
+      document.getElementById('exam').addEventListener('submit', grade);
+      window.scrollTo(0, 0);
+    }
+
+    function grade(e) {
+      e.preventDefault();
+      var form = e.target, score = 0, missing = 0;
+      qs.forEach(function (q, i) { if (!form.querySelector('input[name=q' + i + ']:checked')) missing++; });
+      if (missing && !window.__confirmed) {
+        document.getElementById('warn').textContent = '還有 ' + missing + ' 題沒作答。再按一次「交卷」,未作答的題目會算錯。';
+        window.__confirmed = true; return;
+      }
+      window.__confirmed = false;
+      var fs = form.querySelectorAll('fieldset');
+      qs.forEach(function (q, i) {
+        var c = form.querySelector('input[name=q' + i + ']:checked'), v = c ? +c.value : -1, ok = v === q.a;
+        if (ok) score++;
+        var labels = fs[i].querySelectorAll('label');
+        labels[q.a].classList.add('opt', 'right');
+        if (v >= 0 && !ok) labels[v].classList.add('opt', 'wrong');
+        fs[i].classList.add(ok ? 'ok' : 'bad');
+        fs[i].querySelectorAll('input').forEach(function (x) { x.disabled = true; });
+        var w = fs[i].querySelector('.why'); w.hidden = false;
+        w.textContent = (ok ? '答對了。' : (v < 0 ? '未作答。' : '答錯了。')) + ' ' + q.why;
+      });
+      var pass = score >= JA.PASS_MIN, wasPassed = !!JA.current().passed[n];
+      if (pass) JA.pass(n);
+      var next = n < JA.TOTAL ? JA.lessonByN(n + 1) : null;
+      var res = '<div class="result ' + (pass ? 'pass' : 'fail') + '" role="status"><div class="score">' + score + ' / ' + qs.length + '</div><p>' +
+        (pass ? '合格です!' + (wasPassed ? '(這堂課先前已合格。)' : '') + (next ? '下一堂「' + next.title + '」已開啟。' : '全部課程都已合格,恭喜!') :
+          '還差一點,再複習一下課程內容,重考看看吧。') + '</p><div class="btn-row" style="margin:10px 0 0">' +
+        '<button type="button" class="btn-lg back" id="retry">重考</button>' +
+        (pass && next ? '<a class="btn-lg go" href="lesson.html?n=' + (n + 1) + '">下一堂</a>' : '') +
+        '<a class="btn-lg back" href="index.html">回闖關地圖</a></div></div>';
+      form.querySelector('.btn-row').remove(); document.getElementById('warn').remove();
+      form.insertAdjacentHTML('beforebegin', res);
+      document.getElementById('retry').addEventListener('click', start);
+      window.scrollTo(0, 0);
+    }
+
+    if (JA.isOpen(n, p)) start();
+    else JA.confirmLock(n, start, function () { location.href = 'index.html'; });
+  })();
+  </script>
+</body>
+</html>

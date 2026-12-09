@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>詞彙字典 — 貓貓冊店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Iansui&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="ja.css">
+</head>
+<body>
+  <div class="wrap">
+    <div id="hdr"></div>
+    <article class="article" id="main"></article>
+  </div>
+  <script src="ja-core.js"></script>
+  <script src="ja-data.js"></script>
+  <script src="ja-dict.js"></script>
+  <script src="ja-lessons.js"></script>
+  <script src="ja-lessons2.js"></script>
+  <script>
+  (function () {
+    document.getElementById('hdr').innerHTML = JA.pageHeader('dict');
+    var D = JA.DICT, keys = ['noun', 'verb', 'adj'], main = document.getElementById('main');
+    var total = 0; keys.forEach(function (k) { D[k].groups.forEach(function (g) { total += g.items.length; }); });
+    var h = '<h1>詞彙字典</h1><p class="byline ja-jp">辞書 ・ 日本語を学ぼう</p>' +
+      '<p class="dict-progress">目前收錄 ' + total + ' 個詞,目標涵蓋 N3 以下約 ' + JA.DICT_TARGET.toLocaleString() + ' 個詞,逐批擴充中。每個類型內由淺到深排列。</p>' +
+      '<div class="dict-tabs" role="tablist">' + keys.map(function (k, i) {
+        return '<button type="button" role="tab" id="t-' + k + '" aria-selected="' + (i === 0) + '" aria-controls="p-' + k + '" data-k="' + k + '">' + D[k].label + '</button>';
+      }).join('') + '</div>';
+    keys.forEach(function (k, i) {
+      h += '<div role="tabpanel" id="p-' + k + '" aria-labelledby="t-' + k + '"' + (i ? ' hidden' : '') + '>';
+      D[k].groups.forEach(function (g) {
+        h += '<section class="dict-group"><h3>' + g.name + '</h3>' + (g.tip ? '<p class="tip">' + g.tip + '</p>' : '') +
+          '<div class="table-wrap"><table class="vocab"><thead><tr><th>漢字</th><th>讀音(高低音)</th><th>中文</th></tr></thead><tbody>' +
+          g.items.map(function (w) {
+            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + ' ' + JA.sayBtn(w[1]) + '</td><td>' + w[3] + '</td></tr>';
+          }).join('') + '</tbody></table></div></section>';
+      });
+      h += '</div>';
+    });
+    h += '<h2>更多詞彙:外部字典</h2><ul class="ext-links">' +
+      '<li><a href="https://cjjc.weblio.jp/" target="_blank" rel="noopener noreferrer">Weblio 日中辭典</a>:輸入日文,查中文意思。</li>' +
+      '<li><a href="https://jisho.org/" target="_blank" rel="noopener noreferrer">Jisho.org</a>:日英辭典,可用假名、漢字或英文查詞。</li>' +
+      '<li><a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/" target="_blank" rel="noopener noreferrer">OJAD(東京大學)</a>:查動詞、形容詞的變化與高低音。</li>' +
+      '<li><a href="https://dictionary.goo.ne.jp/" target="_blank" rel="noopener noreferrer">goo 辞書</a>:日文釋義與例句。</li></ul>' +
+      '<p class="ja-footnote">高低音依東京式標準,實際用法可能因人、地區而異;詞義為簡要中文對照,細節請以上方外部字典為準。🔊 為電腦合成語音,僅供參考。</p>';
+    main.innerHTML = h; JA.enhance(main);
+    var tabs = document.querySelectorAll('.dict-tabs button');
+    tabs.forEach(function (b) { b.addEventListener('click', function () {
+      tabs.forEach(function (x) { var on = x === b; x.setAttribute('aria-selected', on); document.getElementById('p-' + x.dataset.k).hidden = !on; });
+    }); });
+  })();
+  </script>
+</body>
+</html>
