@@ -380,3 +380,11 @@ body.home-page::before {
 .foot .social a { color: var(--ink-soft); display: inline-flex; padding: 4px; border-radius: 10px; }
 .foot .social a:hover, .foot .social a:focus-visible { color: var(--accent-deep); background: var(--paper-2); }
 .foot .social svg { width: 26px; height: 26px; fill: currentColor; display: block; }
+
+/* ---------- 書籍在架狀態、專欄性質標籤 ---------- */
+.stock { font-size: 14px; border-radius: 999px; padding: 0 10px; margin-left: 8px; border: 1.5px solid var(--line); vertical-align: middle; white-space: nowrap; font-family: var(--hand); }
+.stock.in { color: #3f7a4f; border-color: #8fbf9b; background: rgba(143, 191, 155, .18); }
+.stock.out { color: var(--ink-soft); background: var(--paper-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stock.in { color: #9fd3ab; } }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.tag { font-size: 14px; color: var(--accent-deep); border: 1.5px solid var(--accent); border-radius: 999px; padding: 0 10px; line-height: 1.6; }
