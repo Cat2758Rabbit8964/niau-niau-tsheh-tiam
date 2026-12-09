@@ -42,11 +42,25 @@
   }
   var TYPES = ['平板型 [0]', '頭高型 [1]', '中高型', '尾高型'];
   // 單字題:中文意思 / 中文→讀音 / 高低音
+  // 漢字是否「看了就懂」:漢字(含對應的繁體字)有任何一個出現在中文意思裡,就視為透明。
+  // 透明的詞,題目改用假名,避免只靠漢字就能猜出意思。
+  var SHIN = '学學国國会會体體気氣来來売賣駅驛広廣図圖読讀説說楽樂薬藥医醫歯齒戦戰変變恋戀悪惡辺邊帰歸点點写寫実實関關経經験驗険險県縣号號参參残殘雑雜状狀条條断斷単單昼晝鉄鐵転轉伝傳当當発發払付覚覺観觀数數旧舊様樣歩步済濟満滿画畫続續聴聽脳腦辞辭遅遲静靜頼賴騒騷黒黑齢齡働動両兩与與営營礼禮総總練練万萬姉姊緑綠毎每絶絕窓窗壊壞浅淺狭狹軽輕触觸付附';
+  var TRAD = {}; for (var si = 0; si < SHIN.length; si += 2) TRAD[SHIN.charAt(si)] = SHIN.charAt(si + 1);
+  function transparent(w) {
+    if (!w[0]) return false;
+    for (var i = 0; i < w[0].length; i++) {
+      var c = w[0].charAt(i);
+      if (/[぀-ヿ〜]/.test(c)) continue;
+      if (w[3].indexOf(c) >= 0 || (TRAD[c] && w[3].indexOf(TRAD[c]) >= 0)) return true;
+    }
+    return false;
+  }
   function vq(w, pool) {
-    var t = Math.random(), shown = w[0] || w[1], len = JA.moras(w[1]).length;
+    var t = Math.random(), len = JA.moras(w[1]).length;
+    var shown = (w[0] && !transparent(w)) ? w[0] : w[1];
     if (t < 0.45 || (t >= 0.7 && (len < 2 || w[2] == null))) {
       var o = pick(pool, w, 3, 3);
-      return q('「<span class="ja-jp">' + shown + '</span>」的中文意思是?', [w[3]].concat(o.map(function (x) { return x[3]; })), 0, shown + '(' + w[1] + ') = ' + w[3] + '。');
+      return q('「<span class="ja-jp">' + shown + '</span>」的中文意思是?', [w[3]].concat(o.map(function (x) { return x[3]; })), 0, (w[0] ? w[0] + '(' + w[1] + ')' : w[1]) + ' = ' + w[3] + '。');
     }
     if (t < 0.7) {
       var o2 = pick(pool, w, 1, 3);
@@ -54,7 +68,7 @@
     }
     var all = []; for (var i = 0; i <= len; i++) if (i !== w[2]) all.push(i);
     var wrong = JA.sample(all, Math.min(3, all.length));
-    return q('「<span class="ja-jp">' + shown + '</span>」(' + w[1] + ',' + w[3] + ')的高低音是哪一個?',
+    return q('「<span class="ja-jp">' + (w[0] || w[1]) + '</span>」(' + w[1] + ',' + w[3] + ')的高低音是哪一個?',
       [pt(w[1], w[2])].concat(wrong.map(function (a) { return pt(w[1], a); })), 0, w[1] + ' 的高低音是 [' + w[2] + ']。');
   }
   function vocabExam(pool, statics, nv) {
@@ -171,7 +185,7 @@
       '<p>字典裡查到的動詞形態叫<strong>辭書形</strong>(原形)。日語動詞的辭書形,語尾一定是<strong>う段</strong>的假名(う、く、ぐ、す、つ、ぬ、ぶ、む、る)。' +
       '本站的詞彙表都用辭書形。</p>' +
       '<h2>二、動詞的三大類</h2>' +
-      '<p>動詞依變化規則分成三類,第 11、17 堂會用到:</p>' +
+      '<p>動詞依變化規則分成三類,第 11、20 堂會用到:</p>' +
       '<div class="table-wrap"><table class="vocab"><thead><tr><th>類別</th><th>別名</th><th>特徵</th><th>例</th></tr></thead><tbody>' +
       '<tr><td>五段動詞</td><td>第一類</td><td>語尾不是「る」,或「る」前不是い段、え段</td><td class="ja-jp">書く、飲む、話す、買う</td></tr>' +
       '<tr><td>一段動詞</td><td>第二類</td><td>語尾「る」,且「る」前是い段(上一段)或え段(下一段)</td><td class="ja-jp">見る、起きる / 食べる、寝る</td></tr>' +

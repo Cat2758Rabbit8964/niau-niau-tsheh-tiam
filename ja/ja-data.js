@@ -244,7 +244,7 @@
     { n: 23, title: '漢字入門', jp: '音読み・訓読み', group: 3 }
   ];
   JA.LESSONS = L;
-  JA.GROUPS = ['發音篇', '基礎篇', '進階篇', 'N3 補強篇'];
+  JA.GROUPS = ['發音篇', '基礎篇', '進階篇'];
   JA.lessonByN = function (n) { return L[n - 1]; };
   JA.hasContent = function (l) { return !!(l && l.content); };
 })();

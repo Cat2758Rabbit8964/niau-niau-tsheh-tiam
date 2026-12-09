@@ -25,10 +25,22 @@
 
   JA.validId = function (s) { return /^[A-Za-z0-9]{1,20}$/.test(s || ''); };
   function blank(display) { return { display: display, passed: {}, selfUnlock: 0 }; }
+  // 課程順序調整(2026-12)前的舊編號 → 新編號。舊資料沒有 v 欄位,讀取時自動轉換。
+  var OLD_TO_NEW = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 19, 20, 18, 21, 23, 22, 17, 13];
+  var NEW_TO_OLD = []; OLD_TO_NEW.forEach(function (nw, o) { if (o) NEW_TO_OLD[nw] = o; });
+  function migrateUnlock(u) {   // 舊「解鎖到第 u 堂」→ 新的最大連續範圍
+    var k = 0; while (k < TOTAL && NEW_TO_OLD[k + 1] <= u) k++;
+    return k;
+  }
   function clean(p) {
     p = p || {}; var out = blank(String(p.display || '')); var i;
-    for (i = 1; i <= TOTAL; i++) if (p.passed && p.passed[i]) out.passed[i] = true;
-    out.selfUnlock = Math.max(0, Math.min(TOTAL, parseInt(p.selfUnlock, 10) || 0));
+    if (p.v === 2) {
+      for (i = 1; i <= TOTAL; i++) if (p.passed && p.passed[i]) out.passed[i] = true;
+      out.selfUnlock = Math.max(0, Math.min(TOTAL, parseInt(p.selfUnlock, 10) || 0));
+    } else {
+      for (i = 1; i <= TOTAL; i++) if (p.passed && p.passed[i]) out.passed[OLD_TO_NEW[i]] = true;
+      out.selfUnlock = migrateUnlock(Math.max(0, Math.min(TOTAL, parseInt(p.selfUnlock, 10) || 0)));
+    }
     return out;
   }
 
@@ -46,7 +58,7 @@
     var p = clean(all[k]); p.key = k; p.display = all[k].display || k;
     return p;
   };
-  function save(p) { var all = readAll(); all[p.key] = { display: p.display, passed: p.passed, selfUnlock: p.selfUnlock }; writeAll(all); }
+  function save(p) { var all = readAll(); all[p.key] = { v: 2, display: p.display, passed: p.passed, selfUnlock: p.selfUnlock }; writeAll(all); }
 
   JA.requireLogin = function () {
     var p = JA.current();
@@ -75,20 +87,22 @@
   JA.backup = function () {
     var p = JA.current(); if (!p) return '';
     var ps = []; for (var i = 1; i <= TOTAL; i++) if (p.passed[i]) ps.push(i);
-    var raw = JSON.stringify({ v: 1, id: p.display, p: ps, u: p.selfUnlock });
-    return 'JA1.' + btoa(unescape(encodeURIComponent(raw)));
+    var raw = JSON.stringify({ v: 2, id: p.display, p: ps, u: p.selfUnlock });
+    return 'JA2.' + btoa(unescape(encodeURIComponent(raw)));
   };
   // 回傳 {ok, id} 或 {ok:false}
   JA.restore = function (code) {
     try {
       code = String(code || '').trim();
-      if (code.indexOf('JA1.') !== 0) return { ok: false };
+      var ver = code.indexOf('JA2.') === 0 ? 2 : (code.indexOf('JA1.') === 0 ? 1 : 0);
+      if (!ver) return { ok: false };
       var d = JSON.parse(decodeURIComponent(escape(atob(code.slice(4)))));
-      if (!d || d.v !== 1 || !JA.validId(d.id)) return { ok: false };
+      if (!d || d.v !== ver || !JA.validId(d.id)) return { ok: false };
       JA.login(d.id);
       var p = JA.current(), i;
-      (d.p || []).forEach(function (n) { n = parseInt(n, 10); if (n >= 1 && n <= TOTAL) p.passed[n] = true; });
-      p.selfUnlock = Math.max(p.selfUnlock, Math.min(TOTAL, parseInt(d.u, 10) || 0));
+      (d.p || []).forEach(function (n) { n = parseInt(n, 10); if (ver === 1) n = OLD_TO_NEW[n]; if (n >= 1 && n <= TOTAL) p.passed[n] = true; });
+      var u = Math.max(0, Math.min(TOTAL, parseInt(d.u, 10) || 0)); if (ver === 1) u = migrateUnlock(u);
+      p.selfUnlock = Math.max(p.selfUnlock, u);
       save(p);
       return { ok: true, id: d.id };
     } catch (e) { return { ok: false }; }
