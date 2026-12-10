@@ -402,3 +402,26 @@ body.home-page::before {
 .lock input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .lock button { font-family: inherit; cursor: pointer; }
 .lock-msg { min-height: 1.6em; color: var(--accent-deep); }
+
+/* 媒體識讀交流會 */
+.table-wrap { overflow-x: auto; margin: 0 0 14px; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 16px; }
+.table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.table-wrap small { color: var(--ink-soft); }
+.news { margin-bottom: 34px; }
+.news .orig { font-size: 14px; color: var(--ink-soft); word-break: break-word; }
+.news .todo { color: var(--accent-deep); }
+.paper-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.videos { list-style: none; padding: 0; margin: 0 auto 40px; max-width: 520px; }
+.video { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 18px; }
+.thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; font-size: 42px; color: #fff; }
+.thumb.t0 { background: #7a6a8f; } .thumb.t1 { background: #5d7f86; }
+.thumb.t2 { background: #96705f; } .thumb.t3 { background: #66765a; }
+.v-title { display: block; padding: 10px 14px 2px; line-height: 1.5; }
+.v-ch { display: block; padding: 0 14px 12px; font-size: 14px; color: var(--ink-soft); }
+#host-back[hidden] { display: none; }
+@media print {
+  .topbar, .foot, .btn-row, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .article { max-width: none; margin: 0; font-size: 12pt; }
+}
