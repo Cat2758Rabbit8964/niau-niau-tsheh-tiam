@@ -388,3 +388,17 @@ body.home-page::before {
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stock.in { color: #9fd3ab; } }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
 .tag { font-size: 14px; color: var(--accent-deep); border: 1.5px solid var(--accent); border-radius: 999px; padding: 0 10px; line-height: 1.6; }
+
+/* 上鎖頁面 */
+.event-lock { margin: 10px 0 0; }
+.lock { max-width: 420px; margin: 0 auto 40px; text-align: center; }
+.lock[hidden] { display: none; }
+.lock label { display: block; margin-bottom: 6px; }
+.lock input {
+  display: block; width: 100%; box-sizing: border-box; margin: 0 0 16px;
+  padding: 10px 14px; font: inherit; color: var(--ink);
+  background: var(--card); border: 2px solid var(--line); border-radius: 12px;
+}
+.lock input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lock button { font-family: inherit; cursor: pointer; }
+.lock-msg { min-height: 1.6em; color: var(--accent-deep); }
