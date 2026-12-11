@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>媒體內容說明 — 貓貓冊店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Iansui&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">🐱 貓貓冊店</a>
+      <nav>
+        <a href="books.html">書籍介紹</a>
+        <a href="columns.html">專欄文章</a>
+        <a href="events.html">近期活動</a>
+        <a href="friends.html">友好店家</a>
+        <a href="rules.html">書店使用規約</a>
+        <a href="manager.html">店長的話</a>
+      </nav>
+    </header>
+
+    <form class="lock" id="lock">
+      <h1 class="page-title">🔒 媒體內容說明</h1>
+      <p class="page-lede">籌備中的內部頁面,請輸入密碼。</p>
+      <label for="pw">密碼</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn-lg go" type="submit">進入</button>
+      <p class="lock-msg" id="msg" role="alert"></p>
+    </form>
+    <article class="article" id="content" hidden></article>
+    <div class="btn-row"><a class="btn-lg back" href="media-literacy.html"><img class="ico" src="img/icon-cat.png" alt="">回流程頁</a></div>
+  <script>
+  (function () {
+    var SALT = "jVP2hJS8GykLqXrdBcenng==", IV = "sbnxmkvH7O9UteD5Xjy+4Q==", ITER = 600000;
+    var DATA = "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";
+    function bytes(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+    var form = document.getElementById("lock"), msg = document.getElementById("msg");
+    async function unlock(pw) {
+      if (!window.crypto || !crypto.subtle) { msg.textContent = "這個瀏覽器無法解鎖,請用 https 網址開啟。"; return; }
+      msg.textContent = "確認中…";
+      try {
+        var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+        var key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes(SALT), iterations: ITER, hash: "SHA-256" }, base, { name: "AES-CBC", length: 256 }, false, ["decrypt"]);
+        var text = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-CBC", iv: bytes(IV) }, key, bytes(DATA)));
+        if (text.indexOf("<!--ok-->") !== 0) throw new Error("bad");
+        var box = document.getElementById("content");
+        box.innerHTML = text;
+        box.hidden = false;
+        form.hidden = true;
+        // 同一個分頁內往返各頁時不用重打密碼
+        try { sessionStorage.setItem("ml-pw", pw); } catch (err) {}
+      } catch (err) {
+        msg.textContent = "密碼不正確,請再試一次。";
+      }
+    }
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); unlock(document.getElementById("pw").value); });
+    var saved = null;
+    try { saved = sessionStorage.getItem("ml-pw"); } catch (err) {}
+    if (saved) unlock(saved);
+  })();
+  </script>
+  </div>
+  <footer class="foot">貓貓冊店 niau-niau tsheh-tiàm<span class="addr">地址:某科技公司科技大樓二樓一隅</span><span class="social"><a href="https://www.instagram.com/niauniautshehtiam2026" target="_blank" rel="noopener noreferrer" aria-label="貓貓冊店的 Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.threads.com/@niauniautshehtiam2026" target="_blank" rel="noopener noreferrer" aria-label="貓貓冊店的 Threads" title="Threads"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a></span></footer>
+</body>
+</html>
