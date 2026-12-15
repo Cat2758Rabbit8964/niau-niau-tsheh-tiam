@@ -443,3 +443,12 @@ body.home-page::before {
 /* 事件內容分析:點選後展開 */
 .analysis { margin-top: 28px; }
 .analysis summary { color: var(--accent-deep); text-decoration: underline; cursor: pointer; font-size: 20px; margin-bottom: 14px; }
+/* 事件分析表:比文章寬,欄寬固定,窄螢幕時橫向捲動 */
+.analysis { width: min(1040px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.analysis-table table { table-layout: fixed; min-width: 860px; }
+.analysis-table th:nth-child(1) { width: 24%; }
+.analysis-table th:nth-child(2) { width: 8%; }
+.analysis-table th:nth-child(3) { width: 52%; }
+.analysis-table th:nth-child(4) { width: 16%; }
+.analysis-table td { word-break: break-word; }
+.analysis-table td.story { line-height: 1.8; font-size: 15px; }
