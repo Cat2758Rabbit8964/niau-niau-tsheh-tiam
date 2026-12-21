@@ -12,6 +12,14 @@
   .slide.on{display:block}
   svg{width:100%;height:100%;display:block}
   .hint{position:fixed;right:12px;bottom:8px;color:#888;font:12px sans-serif}
+  html,body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .nav{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:18px;font:16px sans-serif;color:#999}
+  .nav button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(120,110,100,.75);color:#fff;font-size:26px;line-height:1}
+  .nav button:active{background:rgba(80,70,60,.95)}
+  @media (min-width:900px) and (min-height:600px){.nav{display:none}}
+  @media (max-width:899px){.hint{display:none}}
+  .rot{display:none;position:fixed;left:0;right:0;top:12px;text-align:center;color:#aaa;font:14px sans-serif}
+  @media (orientation:portrait) and (max-width:899px){.rot{display:block}}
 </style>
 </head>
 <body>
@@ -112,13 +120,22 @@
   </section>
 
 </div>
-<div class="hint">← → 換頁</div>
+<div class="hint">← → 或滑動、點畫面左右側換頁</div>
+<div class="rot">橫放手機,畫面會更大</div>
+<div class="nav"><button type="button" id="prev" aria-label="上一頁">‹</button><span id="pg"></span><button type="button" id="next" aria-label="下一頁">›</button></div>
 <script>
-  const s=[...document.querySelectorAll('.slide')];let i=0;
-  const go=n=>{i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,k)=>x.classList.toggle('on',k===i))};
+  const s=[...document.querySelectorAll('.slide')];let i=0,suppress=0;
+  const pg=document.getElementById('pg');
+  const go=n=>{i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,k)=>x.classList.toggle('on',k===i));pg.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1))};
   go((parseInt(location.hash.slice(1))||1)-1);
   addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
-  addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
+  document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();go(i-1)});
+  document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();go(i+1)});
+  addEventListener('click',e=>{if(Date.now()-suppress<400)return;go(e.clientX>innerWidth/2?i+1:i-1)});
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();go(dx<0?i+1:i-1);suppress=Date.now()}});
 </script>
 </body>
 </html>
