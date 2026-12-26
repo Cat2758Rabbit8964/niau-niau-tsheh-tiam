@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主講分享投影片</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:"Iansui","PingFang TC","Noto Sans TC",sans-serif}
+  .stage{position:relative;aspect-ratio:16/9;width:min(100vw,calc(100vh*16/9));background:#fffaf0;color:#2b2118}
+  .slide{position:absolute;inset:0;display:none}
+  .slide.on{display:block}
+  svg{width:100%;height:100%;display:block}
+  .hint{position:fixed;right:12px;bottom:8px;color:#888;font:12px sans-serif}
+  html,body{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .nav{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:18px;font:16px sans-serif;color:#999}
+  .nav button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(120,110,100,.75);color:#fff;font-size:26px;line-height:1}
+  .nav button:active{background:rgba(80,70,60,.95)}
+  @media (min-width:900px) and (min-height:600px){.nav{display:none}}
+  @media (max-width:899px){.hint{display:none}}
+  .rot{display:none;position:fixed;left:0;right:0;top:12px;text-align:center;color:#aaa;font:14px sans-serif}
+  @media (orientation:portrait) and (max-width:899px){.rot{display:block}}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- 第 1 張 -->
+  <section class="slide on">
+    <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" font-family="Iansui,'PingFang TC','Noto Sans TC',sans-serif">
+      <defs>
+        <linearGradient id="spec" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#d93b3b"/>
+          <stop offset="0.5" stop-color="#e8d9a8"/>
+          <stop offset="1" stop-color="#2f9e5b"/>
+        </linearGradient>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#2b2118"/>
+        </marker>
+      </defs>
+      <g transform="translate(0,-40)">
+
+      <!-- 光譜軸 -->
+      <rect x="160" y="420" width="1280" height="44" rx="22" fill="url(#spec)"/>
+      <text x="160" y="400" font-size="32" fill="#d93b3b" font-weight="700">陣營 A</text>
+      <text x="1440" y="400" text-anchor="end" font-size="32" fill="#2f9e5b" font-weight="700">陣營 B</text>
+
+      <!-- 真正的中立 -->
+      <line x1="800" y1="300" x2="800" y2="412" stroke="#2b2118" stroke-width="6" marker-end="url(#ah)"/>
+      <text x="800" y="282" text-anchor="middle" font-size="44" font-weight="700" fill="#2b2118">真正的中立</text>
+
+      <!-- 三個收看的媒體(整體偏紅) -->
+      <circle cx="300" cy="560" r="30" fill="#2b2118"/>
+      <circle cx="470" cy="560" r="30" fill="#2b2118"/>
+      <circle cx="680" cy="560" r="30" fill="#2b2118"/>
+      <text x="1040" y="572" font-size="32" fill="#7a6a58">← 你收看的所有媒體</text>
+
+      <!-- 你以為的中間值 -->
+      <line x1="470" y1="690" x2="470" y2="602" stroke="#2b2118" stroke-width="6" marker-end="url(#ah)"/>
+      <text x="470" y="745" text-anchor="middle" font-size="44" font-weight="700" fill="#2b2118">你以為的中間值</text>
+
+      <!-- 左右兩端點的標記 -->
+      <text text-anchor="middle" font-size="30" fill="#d93b3b" font-weight="700"><tspan x="300" y="625">你認為偏</tspan><tspan x="300" y="665">陣營 A 的媒體</tspan></text>
+      <text text-anchor="middle" font-size="30" fill="#2f9e5b" font-weight="700"><tspan x="680" y="625">你認為偏</tspan><tspan x="680" y="665">陣營 B 的媒體</tspan></text>
+      </g>
+    </svg>
+  </section>
+
+  <!-- 第 2 張:如果你有三篇報導可以報(無色、無 A/B 標記版) -->
+  <section class="slide">
+    <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" font-family="Iansui,'PingFang TC','Noto Sans TC',sans-serif">
+      <defs><marker id="abn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f655a"/></marker><marker id="agn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f655a"/></marker><marker id="arn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6f655a"/></marker><marker id="ahn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#d6d0c6"/></marker></defs>
+      <line x1="800" y1="800" x2="800" y2="214" stroke="#d6d0c6" stroke-width="6" marker-end="url(#ahn)"/>
+      <text x="800" y="110" text-anchor="middle" font-size="56" font-weight="700" fill="#2b2118">如果你有三篇報導可以報</text>
+      <text x="800" y="190" text-anchor="middle" font-size="30" font-weight="700" fill="#2b2118">事件重大程度</text>
+            <line x1="500" y1="400" x2="784" y2="290" stroke="#6f655a" stroke-width="3.5" marker-end="url(#abn)"/>
+<line x1="500" y1="400" x2="784" y2="370" stroke="#6f655a" stroke-width="3.5" marker-end="url(#abn)"/>
+<line x1="500" y1="400" x2="784" y2="450" stroke="#6f655a" stroke-width="3.5" marker-end="url(#abn)"/>
+<line x1="950" y1="340" x2="816" y2="290" stroke="#6f655a" stroke-width="3.5" marker-end="url(#agn)"/>
+<line x1="950" y1="340" x2="816" y2="370" stroke="#6f655a" stroke-width="3.5" marker-end="url(#agn)"/>
+<line x1="950" y1="340" x2="816" y2="560" stroke="#6f655a" stroke-width="3.5" marker-end="url(#agn)"/>
+<line x1="500" y1="660" x2="784" y2="370" stroke="#6f655a" stroke-width="3.5" marker-end="url(#arn)"/>
+<line x1="500" y1="660" x2="784" y2="560" stroke="#6f655a" stroke-width="3.5" marker-end="url(#arn)"/>
+<line x1="500" y1="660" x2="784" y2="690" stroke="#6f655a" stroke-width="3.5" marker-end="url(#arn)"/>
+      <circle cx="800" cy="290" r="16" fill="#6f655a"/><circle cx="800" cy="370" r="16" fill="#6f655a"/><circle cx="800" cy="450" r="16" fill="#6f655a"/><circle cx="800" cy="560" r="16" fill="#6f655a"/><circle cx="800" cy="610" r="16" fill="#6f655a"/><circle cx="800" cy="690" r="16" fill="#6f655a"/><circle cx="800" cy="740" r="16" fill="#6f655a"/>
+      <text x="484" y="414" text-anchor="end" font-size="44" font-weight="700" fill="#6f655a">媒體甲</text>
+      <text x="966" y="354" font-size="44" font-weight="700" fill="#6f655a">媒體乙</text>
+      <text x="484" y="674" text-anchor="end" font-size="44" font-weight="700" fill="#6f655a">媒體丙</text>
+    <text x="800" y="860" text-anchor="middle" font-size="48" font-weight="700" fill="#2b2118">誰最中立?</text>
+    </svg>
+  </section>
+
+  <!-- 第 4 張:各家媒體帶有情緒用詞的比例 -->
+  <section class="slide">
+    <svg viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" font-family="Iansui,'PingFang TC','Noto Sans TC',sans-serif">
+      <defs><marker id="ay" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2b2118"/></marker></defs>
+      <text x="130" y="70" font-size="30" font-weight="700" fill="#2b2118">各家媒體的新聞標題帶有情緒用詞的比例<tspan dx="16" font-size="20" font-weight="400" fill="#7a6a58">(情緒用詞舉例:怒轟、痛批、打臉、踢爆、傻眼)</tspan></text>
+      <line x1="130" y1="780" x2="130" y2="110" stroke="#2b2118" stroke-width="4" marker-end="url(#ay)"/>
+      <line x1="130" x2="1520" y1="780" y2="780" stroke="#e3dccd" stroke-width="2"/>
+      <rect x="147.6" y="551.1" width="64" height="228.9" rx="4" fill="#8fb4d6"/><text x="179.6" y="822" text-anchor="middle" font-size="26" fill="#2b2118">公視</text>
+<rect x="246.9" y="501.4" width="64" height="278.6" rx="4" fill="#93afce"/><text x="278.9" y="822" text-anchor="middle" font-size="26" fill="#2b2118">台視</text>
+<rect x="346.2" y="383.5" width="64" height="396.5" rx="4" fill="#98aac5"/><text x="378.2" y="822" text-anchor="middle" font-size="26" fill="#2b2118">華視</text>
+<rect x="445.5" y="339.9" width="64" height="440.1" rx="4" fill="#9ca4bd"/><text x="477.5" y="822" text-anchor="middle" font-size="26" fill="#2b2118">鏡新聞</text>
+<rect x="544.8" y="333.9" width="64" height="446.1" rx="4" fill="#a19fb5"/><text x="576.8" y="822" text-anchor="middle" font-size="26" fill="#2b2118">民視</text>
+<rect x="644.1" y="309.0" width="64" height="471.0" rx="4" fill="#a59aac"/><text x="676.1" y="822" text-anchor="middle" font-size="26" fill="#2b2118">聯合報</text>
+<rect x="743.4" y="305.4" width="64" height="474.6" rx="4" fill="#aa95a4"/><text x="775.4" y="822" text-anchor="middle" font-size="26" fill="#2b2118">ETtoday</text>
+<rect x="842.6" y="290.3" width="64" height="489.7" rx="4" fill="#ae8f9c"/><text x="874.6" y="822" text-anchor="middle" font-size="26" fill="#2b2118">壹電視</text>
+<rect x="941.9" y="284.6" width="64" height="495.4" rx="4" fill="#b38a94"/><text x="973.9" y="822" text-anchor="middle" font-size="26" fill="#2b2118">自由</text>
+<rect x="1041.2" y="280.0" width="64" height="500.0" rx="4" fill="#b7858b"/><text x="1073.2" y="822" text-anchor="middle" font-size="26" fill="#2b2118">東森</text>
+<rect x="1140.5" y="250.9" width="64" height="529.1" rx="4" fill="#bc8083"/><text x="1172.5" y="822" text-anchor="middle" font-size="26" fill="#2b2118">三立</text>
+<rect x="1239.8" y="233.6" width="64" height="546.4" rx="4" fill="#c07a7b"/><text x="1271.8" y="822" text-anchor="middle" font-size="26" fill="#2b2118">中時</text>
+<rect x="1339.1" y="229.5" width="64" height="550.5" rx="4" fill="#c57572"/><text x="1371.1" y="822" text-anchor="middle" font-size="26" fill="#2b2118">中天</text>
+<rect x="1438.4" y="205.2" width="64" height="574.8" rx="4" fill="#c9706a"/><text x="1470.4" y="822" text-anchor="middle" font-size="26" fill="#2b2118">TVBS</text>
+      <line x1="130" x2="1520" y1="238.3" y2="238.3" stroke="#cfcac2" stroke-width="3"/>
+      <text x="116" y="247.3" text-anchor="end" font-size="26" fill="#7a6a58">50%</text>
+      <text x="1520" y="872" text-anchor="end" font-size="18" fill="#9a8a78">抽樣說明:取自 181 個政治事件,共 1,323 則新聞。新聞發布時間在 2020 至 2026 年之間。資料:候選人地圖〈媒體立場分析〉</text>
+    </svg>
+  </section>
+
+</div>
+<div class="hint">← → 或滑動、點畫面左右側換頁</div>
+<div class="rot">橫放手機,畫面會更大</div>
+<div class="nav"><button type="button" id="prev" aria-label="上一頁">‹</button><span id="pg"></span><button type="button" id="next" aria-label="下一頁">›</button></div>
+<script>
+  const s=[...document.querySelectorAll('.slide')];let i=0,suppress=0;
+  const pg=document.getElementById('pg');
+  const go=n=>{i=Math.max(0,Math.min(s.length-1,n));s.forEach((x,k)=>x.classList.toggle('on',k===i));pg.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1))};
+  go((parseInt(location.hash.slice(1))||1)-1);
+  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(i+1);if(['ArrowLeft','PageUp'].includes(e.key))go(i-1)});
+  document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();go(i-1)});
+  document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();go(i+1)});
+  addEventListener('click',e=>{if(Date.now()-suppress<400)return;go(e.clientX>innerWidth/2?i+1:i-1)});
+  let tx=null,ty=null;
+  addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){e.preventDefault();go(dx<0?i+1:i-1);suppress=Date.now()}});
+</script>
+</body>
+</html>

@@ -343,6 +343,8 @@ body.home-page::before {
 .event dl { margin: 0 0 8px; display: grid; grid-template-columns: 6.5em 1fr; gap: 4px 12px; }
 .event dt { color: var(--accent-deep); }
 .event dd { margin: 0; }
+.event-flow { margin: 0; padding-left: 1.4em; }
+.event-flow li { margin: 0 0 2px; }
 .event-src, .events-empty { color: var(--ink-soft); font-size: 15px; margin: 0; }
 @media (max-width: 560px) { .event dl { grid-template-columns: 1fr; gap: 0; } .event dd { margin-bottom: 8px; } }
 
@@ -452,3 +454,11 @@ body.home-page::before {
 .analysis-table th:nth-child(4) { width: 16%; }
 .analysis-table td { word-break: break-word; }
 .analysis-table td.story { line-height: 1.8; font-size: 15px; }
+
+/* 媒體識讀交流會:身分選擇 */
+.gate-cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 0 auto 40px; max-width: 860px; }
+.gate-card { flex: 1 1 320px; max-width: 420px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 22px; text-align: center; }
+.gate-card h2 { margin-top: 0; }
+.gate-card .btn-lg { display: inline-flex; }
+.gate-card .lock { margin: 0 auto; }
+#gate[hidden] { display: none; }
