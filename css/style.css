@@ -343,8 +343,8 @@ body.home-page::before {
 .event dl { margin: 0 0 8px; display: grid; grid-template-columns: 6.5em 1fr; gap: 4px 12px; }
 .event dt { color: var(--accent-deep); }
 .event dd { margin: 0; }
-.event-flow { margin: 0; padding-left: 1.4em; }
-.event-flow li { margin: 0 0 2px; }
+.event-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--accent-deep); border: 1.5px solid var(--accent-deep); border-radius: 999px; padding: 0 10px 0 6px; margin-left: 6px; white-space: nowrap; vertical-align: middle; }
+.event-tag img { height: 18px; width: auto; display: block; }
 .event-src, .events-empty { color: var(--ink-soft); font-size: 15px; margin: 0; }
 @media (max-width: 560px) { .event dl { grid-template-columns: 1fr; gap: 0; } .event dd { margin-bottom: 8px; } }
 
