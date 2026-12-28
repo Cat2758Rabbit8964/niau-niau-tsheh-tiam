@@ -31,7 +31,7 @@
     function D_has(k) { return !!JA.DICT[k]; }
     var D = JA.DICT, keys = ['noun', 'verb', 'adj', 'other'].filter(function (k) { return D_has(k); }), main = document.getElementById('main');
     var total = 0; keys.forEach(function (k) { D[k].groups.forEach(function (g) { total += g.items.length; }); });
-    var h = '<h1>詞彙字典</h1><p class="byline ja-jp">辞書 ・ 日本語を学ぼう</p>' +
+    var h = '<h1>詞彙字典</h1><p class="byline ja-jp">辞書 ・ 日本語教室</p>' +
       '<p class="dict-progress">目前收錄 ' + total + ' 個詞,目標涵蓋 N3 以下約 ' + JA.DICT_TARGET.toLocaleString() + ' 個詞,逐批擴充中。每個類型內由淺到深排列。</p>' +
       '<div class="dict-tabs" role="tablist">' + keys.map(function (k, i) {
         return '<button type="button" role="tab" id="t-' + k + '" aria-selected="' + (i === 0) + '" aria-controls="p-' + k + '" data-k="' + k + '">' + D[k].label + '</button>';
@@ -43,7 +43,7 @@
         h += '<section class="dict-group"><h3>' + g.name + '</h3>' + (g.tip ? '<p class="tip">' + g.tip + '</p>' : '') +
           '<div class="table-wrap"><table class="vocab"><thead><tr><th>漢字</th><th>讀音(高低音)</th><th>中文</th></tr></thead><tbody>' +
           g.items.map(function (w) {
-            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + (w[2] == null ? '' : ' ' + JA.sayBtn(w[1], w[0] || w[1])) + '</td><td>' + w[3] + '</td></tr>';
+            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + (w[2] == null ? '' : ' ' + JA.sayBtn(w[1], w[2])) + '</td><td>' + w[3] + '</td></tr>';
           }).join('') + '</tbody></table></div></section>';
       });
       h += '</div>';
@@ -53,7 +53,7 @@
       '<li><a href="https://jisho.org/" target="_blank" rel="noopener noreferrer">Jisho.org</a>:日英辭典,可用假名、漢字或英文查詞。</li>' +
       '<li><a href="https://www.gavo.t.u-tokyo.ac.jp/ojad/" target="_blank" rel="noopener noreferrer">OJAD(東京大學)</a>:查動詞、形容詞的變化與高低音。</li>' +
       '<li><a href="https://dictionary.goo.ne.jp/" target="_blank" rel="noopener noreferrer">goo 辞書</a>:日文釋義與例句。</li></ul>' +
-      '<p class="ja-footnote">高低音依東京式標準,實際用法可能因人、地區而異;詞義為簡要中文對照,細節請以上方外部字典為準。🔊 為電腦合成語音,僅供參考。</p>';
+      '<p class="ja-footnote">高低音依東京式標準,實際用法可能因人、地區而異;詞義為簡要中文對照,細節請以上方外部字典為準。🔊 為依標註的高低音合成的語音(Open JTalk,聲音模型 Mei: © 名古屋工業大學 / MMDAgent Project Team,CC BY 3.0),僅供參考。平板型與尾高型單獨念時聽起來相同,所以另有「🔊が」可聽接上「が」的念法。</p>';
     main.innerHTML = h; JA.enhance(main);
     var tabs = document.querySelectorAll('.dict-tabs button');
     tabs.forEach(function (b) { b.addEventListener('click', function () {

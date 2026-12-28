@@ -1,7 +1,6 @@
 /* 日本語を学ぼう — 專用樣式(疊在 ../css/style.css 之上) */
 .ja-hidden { display: none !important; }
 .ja-jp { font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Iansui", serif; }
-.no-ja-tts .say-ja { display: none !important; }
 
 .btn-ja {
   display: inline-block; border: 2px solid var(--ink); background: var(--card); color: var(--ink);
@@ -122,6 +121,7 @@
 .vocab { width: 100%; border-collapse: collapse; font-size: 17px; }
 .vocab th, .vocab td { border-bottom: 1.5px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
 .vocab th { font-weight: 400; color: var(--ink-soft); font-size: 14px; }
+.say-ja.ga { font-size: 13px; }
 .say-ja { border: 0; background: none; cursor: pointer; font-size: 16px; padding: 0 4px; }
 
 /* 高低音:橫線=高、右側短豎=下降 */

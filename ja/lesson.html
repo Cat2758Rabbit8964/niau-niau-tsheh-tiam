@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>日本語を学ぼう — 貓貓冊店</title>
+  <title>日本語教室 — 貓貓冊店</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Iansui&display=swap" rel="stylesheet">
@@ -31,14 +31,14 @@
     function render() {
       var st = JA.status(n), has = JA.hasContent(L);
       var h = '<div class="lesson-bar"><a href="index.html">← 回闖關地圖</a><span>' + ({ passed: '合格', self: '自行解鎖', open: '可進行' }[st] || '') + '</span></div>' +
-        '<h1>第 ' + n + ' 堂 ' + L.title + '</h1><p class="byline ja-jp">' + L.jp + ' ・ 日本語を学ぼう</p>';
+        '<h1>第 ' + n + ' 堂 ' + L.title + '</h1><p class="byline ja-jp">' + L.jp + ' ・ 日本語教室</p>';
       if (!has) {
         h += '<p>這堂課的內容還在準備中,之後會陸續上線,請稍候。</p><div class="btn-row"><a class="btn-lg back" href="index.html">回闖關地圖</a><a class="btn-lg back" href="dictionary.html">前往字典</a></div>';
         main.innerHTML = h; return;
       }
       h += '<p class="goal">學習目標:' + L.goal + '</p>' + L.content() +
         '<div class="btn-row"><a class="btn-lg go" href="exam.html?n=' + n + '">前往考試</a><a class="btn-lg back" href="dictionary.html">前往字典</a></div>' +
-        '<p class="ja-footnote">日語詞彙的高低音依東京式標準標示,實際用法可能因人、地區而異。</p>';
+        '<p class="ja-footnote">日語詞彙的高低音依東京式標準標示,實際用法可能因人、地區而異。🔊 為依標註高低音合成的語音(Open JTalk,聲音模型 Mei: © 名古屋工業大學 / MMDAgent Project Team,CC BY 3.0),僅供參考;平板型與尾高型單獨念時聽起來相同,所以另有「🔊が」可聽接上「が」的念法。</p>';
       main.innerHTML = h;
       JA.enhance(main);
       var pr = document.getElementById('practice');

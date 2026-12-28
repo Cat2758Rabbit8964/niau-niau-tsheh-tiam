@@ -1,0 +1,4 @@
+Audio in this folder was synthesized with Open JTalk (BSD) via pyopenjtalk,
+using the "Mei" HTS voice (mei_normal.htsvoice),
+(c) 2009-2013 Nagoya Institute of Technology / MMDAgent Project Team, licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+Pitch accents follow the labels in the dictionary data; the audio is for reference only.

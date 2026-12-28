@@ -148,45 +148,62 @@
   };
   JA.pt = function (k, a) { if (a == null) return k; return '<span class="pt" data-k="' + k + '" data-a="' + a + '"></span>'; };
 
-  /* ---------- 語音(僅供參考;無日語語音時隱藏按鈕) ---------- */
-  var voice = null;
+  /* ---------- 語音 ----------
+     瀏覽器內建的語音合成無法指定高低音(同樣的假名「はし」一律念成同一種),
+     所以改播事先用 Open JTalk 依標註的高低音合成好的音檔(audio/ 資料夾)。
+     平板型與尾高型單獨念時聽起來相同,差別只在後接助詞,
+     所以這兩種的音檔會先念單字、停頓一下,再念「單字+が」。
+     找不到音檔時,退回瀏覽器語音(只念假名,高低音不保證)。 */
+  var voice = null, cur = null;
   function pickVoice() {
     if (!('speechSynthesis' in window)) return null;
     var vs = speechSynthesis.getVoices() || [];
     for (var i = 0; i < vs.length; i++) if (/^ja/i.test(vs[i].lang)) return vs[i];
     return null;
   }
-  function checkTTS() {
+  if ('speechSynthesis' in window) {
     voice = pickVoice();
-    document.documentElement.classList.toggle('no-ja-tts', !voice);
+    speechSynthesis.addEventListener('voiceschanged', function () { voice = pickVoice(); });
   }
-  if (!('speechSynthesis' in window)) document.documentElement.classList.add('no-ja-tts');
-  else {
-    checkTTS();
-    speechSynthesis.addEventListener('voiceschanged', checkTTS);
-    setTimeout(checkTTS, 1500);
-  }
-  JA.speak = function (text) {
+  JA.audioSrc = function (kana, acc, ga) {
+    var cp = Array.prototype.map.call(String(kana), function (ch) { return ch.charCodeAt(0).toString(16); }).join('_');
+    return 'audio/' + cp + '-' + (parseInt(acc, 10) || 0) + (ga ? 'g' : '') + '.m4a';
+  };
+  // 平板型 [0] 與尾高型 [n] 單獨念時音高相同,要接「が」才聽得出差別,所以另外提供「單字+が」的音檔
+  JA.needsGa = function (kana, acc) {
+    var a = parseInt(acc, 10) || 0, n = JA.moras(kana).length;
+    return n >= 1 && (a === 0 || a === n);
+  };
+  function ttsFallback(text) {
     if (!voice) return;
     speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP'; u.voice = voice; u.rate = 0.85;
     speechSynthesis.speak(u);
+  }
+  JA.speak = function (text, acc, ga) {
+    if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    var a = new Audio(JA.audioSrc(text, acc, ga));
+    cur = a;
+    a.addEventListener('error', function () { if (cur === a) { cur = null; ttsFallback(text); } });
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { if (cur === a) { cur = null; ttsFallback(text); } });
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-say]');
-    if (b) JA.speak(b.getAttribute('data-say'));
+    if (b) JA.speak(b.getAttribute('data-say'), b.getAttribute('data-acc'), b.getAttribute('data-ga'));
   });
-  /* 同音異義詞:同一組假名在字典裡有不同高低音(はし=橋/箸/端 等)。
-     只給假名時,語音引擎一律用自己預設的高低音,三個詞聽起來會一樣,
-     所以這些詞改念漢字,讓引擎依詞義挑高低音。
-     其餘的詞仍念假名:漢字常有多種讀法(日本=にほん/にっぽん、下=した/しも),念漢字反而容易念錯。 */
-  var HOMO = {};
-  'はな あめ した はし いま よる とし せき ふく はる まつ かえる ふる きる あつい'.split(' ').forEach(function (k) { HOMO[k] = 1; });
-  JA.sayBtn = function (kana, spoken) {
-    var t = String(HOMO[kana] && spoken ? spoken : kana).replace(/"/g, '&quot;');
-    return '<button type="button" class="say-ja" data-say="' + t + '" aria-label="播放 ' + kana + '(語音僅供參考)">🔊</button>';
+  function btn(kana, acc, ga) {
+    return '<button type="button" class="say-ja' + (ga ? ' ga' : '') + '" data-say="' + kana + '" data-acc="' + (parseInt(acc, 10) || 0) + '"' + (ga ? ' data-ga="1"' : '') +
+      ' aria-label="播放 ' + kana + (ga ? 'が' : '') + '">' + (ga ? '🔊が' : '🔊') + '</button>';
+  }
+  // 單字的 🔊;平板型/尾高型會再多一個「🔊が」(單字+が)
+  JA.sayBtn = function (kana, acc) {
+    return btn(kana, acc, false) + (JA.needsGa(kana, acc) ? btn(kana, acc, true) : '');
   };
+  JA.sayWord = function (kana, acc) { return btn(kana, acc, false); };
+  JA.sayGa = function (kana, acc) { return JA.needsGa(kana, acc) ? btn(kana, acc, true) : ''; };
 
   /* ---------- 題目工具 ---------- */
   JA.shuffle = function (arr) {
@@ -230,7 +247,7 @@
     return '<header class="topbar"><a class="brand" href="../index.html">🐱 貓貓冊店</a><nav>' +
       '<a href="../books.html">書籍介紹</a><a href="../columns.html">專欄文章</a><a href="../events.html">近期活動</a>' +
       '<a href="../friends.html">友好店家</a><a href="../rules.html">書店使用規約</a><a href="../manager.html">店長的話</a></nav></header>' +
-      '<nav class="subnav" aria-label="日本語を学ぼう">' +
+      '<nav class="subnav" aria-label="日本語教室">' +
       '<a href="index.html"' + (current === 'map' ? ' aria-current="page"' : '') + '>闖關地圖</a>' +
       '<a href="dictionary.html"' + (current === 'dict' ? ' aria-current="page"' : '') + '>詞彙字典</a></nav>';
   };

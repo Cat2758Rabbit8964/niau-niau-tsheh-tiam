@@ -15,7 +15,7 @@
   function vt(rows) {
     return '<div class="table-wrap"><table class="vocab"><thead><tr><th>漢字</th><th>讀音(高低音)</th><th>中文</th></tr></thead><tbody>' +
       rows.map(function (w) {
-        return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + pt(w[1], w[2]) + ' ' + say(w[1], w[0] || w[1]) + '</td><td>' + w[3] + '</td></tr>';
+        return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + pt(w[1], w[2]) + ' ' + say(w[1], w[2]) + '</td><td>' + w[3] + '</td></tr>';
       }).join('') + '</tbody></table></div>';
   }
   // 變化表:head = 欄名陣列,rows = 字串陣列的陣列
