@@ -171,7 +171,7 @@
     return '' +
       '<h2>一、同樣的音,不同的詞</h2>' +
       '<p>華語靠「聲調」分辨字義,日語則靠<strong>高低音</strong>(アクセント)。日語每一拍只分成<strong>高</strong>與<strong>低</strong>兩種相對音高,沒有華語那樣的升降曲線。同樣念「はし」,高低不同,意思就不同:</p>' +
-      '<div class="table-wrap"><table class="vocab"><thead><tr><th>詞</th><th>讀音與高低</th><th>後接「が」</th><th>意思</th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="vocab"><thead><tr><th>詞</th><th>讀音與高低</th><th>後接助詞(以が為例)</th><th>意思</th></tr></thead><tbody>' +
       '<tr><td class="ja-jp">橋</td><td>' + hs('はし', 2) + ' ' + JA.sayWord('はし', 2) + '</td><td>' + hs('はしが', 2) + ' ' + JA.sayGa('はし', 2) + '</td><td>橋(低高)</td></tr>' +
       '<tr><td class="ja-jp">箸</td><td>' + hs('はし', 1) + ' ' + JA.sayWord('はし', 1) + '</td><td>' + hs('はしが', 1) + ' ' + JA.sayGa('はし', 1) + '</td><td>筷子(高低)</td></tr>' +
       '<tr><td class="ja-jp">端</td><td>' + hs('はし', 0) + ' ' + JA.sayWord('はし', 0) + '</td><td>' + hs('はしが', 0) + ' ' + JA.sayGa('はし', 0) + '</td><td>邊緣(低高,後接助詞仍維持高)</td></tr>' +
@@ -194,7 +194,7 @@
       '<li>一個詞最多只有一個「高音區塊」,所以高低排列只有下面四種類型。</li>' +
       '</ol>' +
       '<h2>四、四種類型</h2>' +
-      '<div class="table-wrap"><table class="vocab"><thead><tr><th>類型</th><th>特徵</th><th>例</th><th>後接「が」</th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="vocab"><thead><tr><th>類型</th><th>特徵</th><th>例</th><th>後接助詞(以が為例)</th></tr></thead><tbody>' +
       '<tr><td>平板型 [0]</td><td>第 1 拍低,其餘全高,不下降</td><td>' + hs('さくら', 0) + ' 櫻</td><td>' + hs('さくらが', 0) + ' ' + JA.sayGa('さくら', 0) + '</td></tr>' +
       '<tr><td>頭高型 [1]</td><td>第 1 拍高,之後下降</td><td>' + hs('ねこ', 1) + ' 貓</td><td>' + hs('ねこが', 1) + ' ' + JA.sayGa('ねこ', 1) + '</td></tr>' +
       '<tr><td>中高型 [2~]</td><td>中間升高,在最後一拍之前下降</td><td>' + hs('たまご', 2) + ' 蛋</td><td>' + hs('たまごが', 2) + ' ' + JA.sayGa('たまご', 2) + '</td></tr>' +
