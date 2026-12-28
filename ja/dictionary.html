@@ -43,7 +43,7 @@
         h += '<section class="dict-group"><h3>' + g.name + '</h3>' + (g.tip ? '<p class="tip">' + g.tip + '</p>' : '') +
           '<div class="table-wrap"><table class="vocab"><thead><tr><th>漢字</th><th>讀音(高低音)</th><th>中文</th></tr></thead><tbody>' +
           g.items.map(function (w) {
-            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + (w[2] == null ? '' : ' ' + JA.sayBtn(w[1])) + '</td><td>' + w[3] + '</td></tr>';
+            return '<tr><td class="ja-jp">' + (w[0] || '—') + '</td><td>' + JA.pt(w[1], w[2]) + (w[2] == null ? '' : ' ' + JA.sayBtn(w[1], w[0] || w[1])) + '</td><td>' + w[3] + '</td></tr>';
           }).join('') + '</tbody></table></div></section>';
       });
       h += '</div>';

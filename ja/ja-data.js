@@ -154,14 +154,14 @@
       '<h2>五、「拍」:日語的節奏單位</h2>' +
       '<p>日語以<strong>拍</strong>(モーラ)為節奏單位,每一拍的長度差不多。拗音合成 1 拍,但促音「っ」、長音「ー」與「ん」各自算 1 拍。</p>' +
       '<div class="table-wrap"><table class="vocab"><thead><tr><th>詞</th><th>讀音</th><th>拍數</th><th>意思</th></tr></thead><tbody>' +
-      '<tr><td class="ja-jp">学校</td><td>' + pt('がっこう', 0) + ' ' + say('がっこう') + '</td><td>4</td><td>學校</td></tr>' +
-      '<tr><td class="ja-jp">切手</td><td>' + pt('きって', 0) + ' ' + say('きって') + '</td><td>3</td><td>郵票</td></tr>' +
-      '<tr><td class="ja-jp">雑誌</td><td>' + pt('ざっし', 0) + ' ' + say('ざっし') + '</td><td>3</td><td>雜誌</td></tr>' +
-      '<tr><td class="ja-jp">写真</td><td>' + pt('しゃしん', 0) + ' ' + say('しゃしん') + '</td><td>3</td><td>照片</td></tr>' +
-      '<tr><td class="ja-jp">病院</td><td>' + pt('びょういん', 0) + ' ' + say('びょういん') + '</td><td>4</td><td>醫院</td></tr>' +
-      '<tr><td class="ja-jp">美容院</td><td>' + pt('びよういん', 2) + ' ' + say('びよういん') + '</td><td>5</td><td>美髮院</td></tr>' +
-      '<tr><td class="ja-jp">東京</td><td>' + pt('とうきょう', 0) + ' ' + say('とうきょう') + '</td><td>4</td><td>東京</td></tr>' +
-      '<tr><td class="ja-jp">お母さん</td><td>' + pt('おかあさん', 2) + ' ' + say('おかあさん') + '</td><td>5</td><td>媽媽(稱呼他人的母親或對母親的稱呼)</td></tr>' +
+      '<tr><td class="ja-jp">学校</td><td>' + pt('がっこう', 0) + ' ' + say('がっこう','学校') + '</td><td>4</td><td>學校</td></tr>' +
+      '<tr><td class="ja-jp">切手</td><td>' + pt('きって', 0) + ' ' + say('きって','切手') + '</td><td>3</td><td>郵票</td></tr>' +
+      '<tr><td class="ja-jp">雑誌</td><td>' + pt('ざっし', 0) + ' ' + say('ざっし','雑誌') + '</td><td>3</td><td>雜誌</td></tr>' +
+      '<tr><td class="ja-jp">写真</td><td>' + pt('しゃしん', 0) + ' ' + say('しゃしん','写真') + '</td><td>3</td><td>照片</td></tr>' +
+      '<tr><td class="ja-jp">病院</td><td>' + pt('びょういん', 0) + ' ' + say('びょういん','病院') + '</td><td>4</td><td>醫院</td></tr>' +
+      '<tr><td class="ja-jp">美容院</td><td>' + pt('びよういん', 2) + ' ' + say('びよういん','美容院') + '</td><td>5</td><td>美髮院</td></tr>' +
+      '<tr><td class="ja-jp">東京</td><td>' + pt('とうきょう', 0) + ' ' + say('とうきょう','東京') + '</td><td>4</td><td>東京</td></tr>' +
+      '<tr><td class="ja-jp">お母さん</td><td>' + pt('おかあさん', 2) + ' ' + say('おかあさん','お母さん') + '</td><td>5</td><td>媽媽(稱呼他人的母親或對母親的稱呼)</td></tr>' +
       '<tr><td class="ja-jp">コーヒー</td><td>' + pt('コーヒー', 3) + ' ' + say('コーヒー') + '</td><td>4</td><td>咖啡</td></tr>' +
       '</tbody></table></div>' +
       '<p class="pt-legend">讀音旁的線條與 [數字] 是高低音標記,下一堂課會詳細說明,現在先看看就好。</p>' +
@@ -172,11 +172,11 @@
       '<h2>一、同樣的音,不同的詞</h2>' +
       '<p>華語靠「聲調」分辨字義,日語則靠<strong>高低音</strong>(アクセント)。日語每一拍只分成<strong>高</strong>與<strong>低</strong>兩種相對音高,沒有華語那樣的升降曲線。同樣念「はし」,高低不同,意思就不同:</p>' +
       '<div class="table-wrap"><table class="vocab"><thead><tr><th>詞</th><th>讀音與高低</th><th>後接「が」</th><th>意思</th></tr></thead><tbody>' +
-      '<tr><td class="ja-jp">橋</td><td>' + hs('はし', 2) + ' ' + say('はし') + '</td><td>' + hs('はしが', 2) + '</td><td>橋(低高)</td></tr>' +
-      '<tr><td class="ja-jp">箸</td><td>' + hs('はし', 1) + ' ' + say('はし') + '</td><td>' + hs('はしが', 1) + '</td><td>筷子(高低)</td></tr>' +
-      '<tr><td class="ja-jp">端</td><td>' + hs('はし', 0) + ' ' + say('はし') + '</td><td>' + hs('はしが', 0) + '</td><td>邊緣(低高,後接助詞仍維持高)</td></tr>' +
-      '<tr><td class="ja-jp">雨</td><td>' + hs('あめ', 1) + ' ' + say('あめ') + '</td><td>' + hs('あめが', 1) + '</td><td>雨(高低)</td></tr>' +
-      '<tr><td class="ja-jp">飴</td><td>' + hs('あめ', 0) + ' ' + say('あめ') + '</td><td>' + hs('あめが', 0) + '</td><td>糖果(低高)</td></tr>' +
+      '<tr><td class="ja-jp">橋</td><td>' + hs('はし', 2) + ' ' + say('はし','橋') + '</td><td>' + hs('はしが', 2) + '</td><td>橋(低高)</td></tr>' +
+      '<tr><td class="ja-jp">箸</td><td>' + hs('はし', 1) + ' ' + say('はし','箸') + '</td><td>' + hs('はしが', 1) + '</td><td>筷子(高低)</td></tr>' +
+      '<tr><td class="ja-jp">端</td><td>' + hs('はし', 0) + ' ' + say('はし','端') + '</td><td>' + hs('はしが', 0) + '</td><td>邊緣(低高,後接助詞仍維持高)</td></tr>' +
+      '<tr><td class="ja-jp">雨</td><td>' + hs('あめ', 1) + ' ' + say('あめ','雨') + '</td><td>' + hs('あめが', 1) + '</td><td>雨(高低)</td></tr>' +
+      '<tr><td class="ja-jp">飴</td><td>' + hs('あめ', 0) + ' ' + say('あめ','飴') + '</td><td>' + hs('あめが', 0) + '</td><td>糖果(低高)</td></tr>' +
       '</tbody></table></div>' +
       '<p>單獨念「橋」和「端」時,都是低高,聽不出差別;一旦後面接上「が」,「橋が」是低高低,「端が」是低高高,差別才出來。這就是日語高低音的一個特色。</p>' +
       '<h2>二、怎麼看標記</h2>' +
@@ -201,14 +201,14 @@
       '</tbody></table></div>' +
       '<h2>五、更多的例子</h2>' +
       '<div class="table-wrap"><table class="vocab"><thead><tr><th>詞</th><th>讀音與高低</th><th>意思</th></tr></thead><tbody>' +
-      '<tr><td class="ja-jp">花</td><td>' + pt('はな', 2) + ' ' + say('はな') + '</td><td>花(尾高)</td></tr>' +
-      '<tr><td class="ja-jp">鼻</td><td>' + pt('はな', 0) + ' ' + say('はな') + '</td><td>鼻子(平板)</td></tr>' +
-      '<tr><td class="ja-jp">海</td><td>' + pt('うみ', 1) + ' ' + say('うみ') + '</td><td>海(頭高)</td></tr>' +
-      '<tr><td class="ja-jp">山</td><td>' + pt('やま', 2) + ' ' + say('やま') + '</td><td>山(尾高)</td></tr>' +
-      '<tr><td class="ja-jp">水</td><td>' + pt('みず', 0) + ' ' + say('みず') + '</td><td>水(平板)</td></tr>' +
-      '<tr><td class="ja-jp">先生</td><td>' + pt('せんせい', 3) + ' ' + say('せんせい') + '</td><td>老師(中高)</td></tr>' +
-      '<tr><td class="ja-jp">日本</td><td>' + pt('にほん', 2) + ' ' + say('にほん') + '</td><td>日本(中高)</td></tr>' +
-      '<tr><td class="ja-jp">魚</td><td>' + pt('さかな', 0) + ' ' + say('さかな') + '</td><td>魚(平板)</td></tr>' +
+      '<tr><td class="ja-jp">花</td><td>' + pt('はな', 2) + ' ' + say('はな','花') + '</td><td>花(尾高)</td></tr>' +
+      '<tr><td class="ja-jp">鼻</td><td>' + pt('はな', 0) + ' ' + say('はな','鼻') + '</td><td>鼻子(平板)</td></tr>' +
+      '<tr><td class="ja-jp">海</td><td>' + pt('うみ', 1) + ' ' + say('うみ','海') + '</td><td>海(頭高)</td></tr>' +
+      '<tr><td class="ja-jp">山</td><td>' + pt('やま', 2) + ' ' + say('やま','山') + '</td><td>山(尾高)</td></tr>' +
+      '<tr><td class="ja-jp">水</td><td>' + pt('みず', 0) + ' ' + say('みず','水') + '</td><td>水(平板)</td></tr>' +
+      '<tr><td class="ja-jp">先生</td><td>' + pt('せんせい', 3) + ' ' + say('せんせい','先生') + '</td><td>老師(中高)</td></tr>' +
+      '<tr><td class="ja-jp">日本</td><td>' + pt('にほん', 2) + ' ' + say('にほん','日本') + '</td><td>日本(中高)</td></tr>' +
+      '<tr><td class="ja-jp">魚</td><td>' + pt('さかな', 0) + ' ' + say('さかな','魚') + '</td><td>魚(平板)</td></tr>' +
       '</tbody></table></div>' +
       '<p class="pt-legend">提醒:電腦合成語音不一定唸得出正確的高低音,請以頁面上的標記為準。想確認更多詞彙的高低音,可到字典頁最下方連結的 OJAD 等工具查詢。</p>' +
       '<div class="practice" id="practice"></div>';

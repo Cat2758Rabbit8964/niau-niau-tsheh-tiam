@@ -177,7 +177,16 @@
     var b = e.target.closest && e.target.closest('[data-say]');
     if (b) JA.speak(b.getAttribute('data-say'));
   });
-  JA.sayBtn = function (t) { return '<button type="button" class="say-ja" data-say="' + t + '" aria-label="播放 ' + t + '(語音僅供參考)">🔊</button>'; };
+  /* 同音異義詞:同一組假名在字典裡有不同高低音(はし=橋/箸/端 等)。
+     只給假名時,語音引擎一律用自己預設的高低音,三個詞聽起來會一樣,
+     所以這些詞改念漢字,讓引擎依詞義挑高低音。
+     其餘的詞仍念假名:漢字常有多種讀法(日本=にほん/にっぽん、下=した/しも),念漢字反而容易念錯。 */
+  var HOMO = {};
+  'はな あめ した はし いま よる とし せき ふく はる まつ かえる ふる きる あつい'.split(' ').forEach(function (k) { HOMO[k] = 1; });
+  JA.sayBtn = function (kana, spoken) {
+    var t = String(HOMO[kana] && spoken ? spoken : kana).replace(/"/g, '&quot;');
+    return '<button type="button" class="say-ja" data-say="' + t + '" aria-label="播放 ' + kana + '(語音僅供參考)">🔊</button>';
+  };
 
   /* ---------- 題目工具 ---------- */
   JA.shuffle = function (arr) {
