@@ -2,7 +2,12 @@
 (function () {
   'use strict';
   var JA = window.JA;
-  var pt = JA.pt, say = JA.sayBtn;
+  var pt = JA.pt;
+  // 第 1~3 堂的 🔊 改用瀏覽器內建語音(data-tts),不用合成音檔
+  function tts(html) { return html.replace(/<button /g, '<button data-tts="1" '); }
+  function say(k, a) { return tts(JA.sayBtn(k, a)); }
+  function sayWord(k, a) { return tts(JA.sayWord(k, a)); }
+  function sayGa(k, a) { return tts(JA.sayGa(k, a)); }
 
   /* ---------- 假名資料 ---------- */
   function conv(s) { return s.replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }); }
@@ -49,7 +54,7 @@
       r[1].forEach(function (c) {
         if (!c) { h += '<td></td>'; return; }
         var k = kata ? conv(c[0]) : c[0];
-        h += '<td><button type="button" class="kcell" data-say="' + k + '"><b>' + k + '</b><span>' + c[1] + '</span></button></td>';
+        h += '<td><button type="button" class="kcell" data-tts="1" data-say="' + k + '"><b>' + k + '</b><span>' + c[1] + '</span></button></td>';
       });
       h += '</tr>';
     });
@@ -203,14 +208,14 @@
       '<p class="note">同樣地,「が」只是範例,接其他助詞時音調的變化相同。</p>' +
       '<h2>五、更多的例子</h2>' +
       '<div class="table-wrap"><table class="vocab"><thead><tr><th>詞</th><th>讀音與高低</th><th>意思</th></tr></thead><tbody>' +
-      '<tr><td class="ja-jp">花</td><td>' + pt('はな', 2) + ' ' + say('はな', 2) + '</td><td>花(尾高)</td></tr>' +
-      '<tr><td class="ja-jp">鼻</td><td>' + pt('はな', 0) + ' ' + say('はな', 0) + '</td><td>鼻子(平板)</td></tr>' +
-      '<tr><td class="ja-jp">海</td><td>' + pt('うみ', 1) + ' ' + say('うみ', 1) + '</td><td>海(頭高)</td></tr>' +
-      '<tr><td class="ja-jp">山</td><td>' + pt('やま', 2) + ' ' + say('やま', 2) + '</td><td>山(尾高)</td></tr>' +
-      '<tr><td class="ja-jp">水</td><td>' + pt('みず', 0) + ' ' + say('みず', 0) + '</td><td>水(平板)</td></tr>' +
-      '<tr><td class="ja-jp">先生</td><td>' + pt('せんせい', 3) + ' ' + say('せんせい', 3) + '</td><td>老師(中高)</td></tr>' +
-      '<tr><td class="ja-jp">日本</td><td>' + pt('にほん', 2) + ' ' + say('にほん', 2) + '</td><td>日本(中高)</td></tr>' +
-      '<tr><td class="ja-jp">魚</td><td>' + pt('さかな', 0) + ' ' + say('さかな', 0) + '</td><td>魚(平板)</td></tr>' +
+      '<tr><td class="ja-jp">花</td><td>' + pt('はな', 2) + ' ' + JA.sayBtn('はな', 2) + '</td><td>花(尾高)</td></tr>' +
+      '<tr><td class="ja-jp">鼻</td><td>' + pt('はな', 0) + ' ' + JA.sayBtn('はな', 0) + '</td><td>鼻子(平板)</td></tr>' +
+      '<tr><td class="ja-jp">海</td><td>' + pt('うみ', 1) + ' ' + JA.sayBtn('うみ', 1) + '</td><td>海(頭高)</td></tr>' +
+      '<tr><td class="ja-jp">山</td><td>' + pt('やま', 2) + ' ' + JA.sayBtn('やま', 2) + '</td><td>山(尾高)</td></tr>' +
+      '<tr><td class="ja-jp">水</td><td>' + pt('みず', 0) + ' ' + JA.sayBtn('みず', 0) + '</td><td>水(平板)</td></tr>' +
+      '<tr><td class="ja-jp">先生</td><td>' + pt('せんせい', 3) + ' ' + JA.sayBtn('せんせい', 3) + '</td><td>老師(中高)</td></tr>' +
+      '<tr><td class="ja-jp">日本</td><td>' + pt('にほん', 2) + ' ' + JA.sayBtn('にほん', 2) + '</td><td>日本(中高)</td></tr>' +
+      '<tr><td class="ja-jp">魚</td><td>' + pt('さかな', 0) + ' ' + JA.sayBtn('さかな', 0) + '</td><td>魚(平板)</td></tr>' +
       '</tbody></table></div>' +
       '<p class="pt-legend">提醒:電腦合成語音不一定唸得出正確的高低音,請以頁面上的標記為準。想確認更多詞彙的高低音,可到字典頁最下方連結的 OJAD 等工具查詢。</p>' +
       '<div class="practice" id="practice"></div>';

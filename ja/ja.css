@@ -172,3 +172,5 @@
 .ex small { color: var(--ink-soft); font-size: 15px; }
 .conj td, .conj th { font-size: 16px; white-space: nowrap; }
 .note { background: var(--paper-2); border-radius: 12px; padding: 8px 14px; font-size: 16px; margin: 0 0 14px; }
+
+.no-ja-tts [data-tts] { display: none !important; }

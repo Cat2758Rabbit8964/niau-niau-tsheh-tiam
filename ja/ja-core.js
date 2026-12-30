@@ -161,10 +161,15 @@
     for (var i = 0; i < vs.length; i++) if (/^ja/i.test(vs[i].lang)) return vs[i];
     return null;
   }
-  if ('speechSynthesis' in window) {
+  function checkTTS() {
     voice = pickVoice();
-    speechSynthesis.addEventListener('voiceschanged', function () { voice = pickVoice(); });
+    document.documentElement.classList.toggle('no-ja-tts', !voice);
   }
+  if ('speechSynthesis' in window) {
+    checkTTS();
+    speechSynthesis.addEventListener('voiceschanged', checkTTS);
+    setTimeout(checkTTS, 1500);
+  } else document.documentElement.classList.add('no-ja-tts');
   JA.audioSrc = function (kana, acc, ga) {
     var cp = Array.prototype.map.call(String(kana), function (ch) { return ch.charCodeAt(0).toString(16); }).join('_');
     return 'audio/' + cp + '-' + (parseInt(acc, 10) || 0) + (ga ? 'g' : '') + '.m4a';
@@ -181,7 +186,8 @@
     u.lang = 'ja-JP'; u.voice = voice; u.rate = 0.85;
     speechSynthesis.speak(u);
   }
-  JA.speak = function (text, acc, ga) {
+  JA.speak = function (text, acc, ga, useTts) {
+    if (useTts) { if (cur) { try { cur.pause(); } catch (e) {} cur = null; } ttsFallback(ga ? text + 'が' : text); return; }
     if (cur) { try { cur.pause(); } catch (e) {} cur = null; }
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     var a = new Audio(JA.audioSrc(text, acc, ga));
@@ -192,7 +198,7 @@
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-say]');
-    if (b) JA.speak(b.getAttribute('data-say'), b.getAttribute('data-acc'), b.getAttribute('data-ga'));
+    if (b) JA.speak(b.getAttribute('data-say'), b.getAttribute('data-acc'), b.getAttribute('data-ga'), b.getAttribute('data-tts'));
   });
   function btn(kana, acc, ga) {
     return '<button type="button" class="say-ja' + (ga ? ' ga' : '') + '" data-say="' + kana + '" data-acc="' + (parseInt(acc, 10) || 0) + '"' + (ga ? ' data-ga="1"' : '') +
